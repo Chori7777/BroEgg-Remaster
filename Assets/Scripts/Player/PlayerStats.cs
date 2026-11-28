@@ -223,4 +223,35 @@ public class PlayerStats : MonoBehaviour
     {
         curse += amount;
     }
+
+    public void LoadFromSave(GameSaveData data)
+    {
+        maxHealth = data.maxHealth;
+        health = Mathf.Clamp(data.health, 1, MaxHealth);
+        armor = data.armor;
+        healthRegeneration = data.healthRegeneration;
+
+        damage = data.damage;
+        critDamage = data.critDamage;
+        criticalChance = data.criticalChance;
+
+        speed = data.speed;
+        dodgeChance = data.dodgeChance;
+        harvesting = data.harvesting;
+        curse = data.curse;
+
+        // Reseteamos los bonos rastreados antes de re-equipar los objetos del inventario
+        appliedMaxHealthBonus = 0;
+        appliedArmorBonus = 0;
+        appliedDamageBonus = 0;
+        appliedSpeedBonus = 0;
+        appliedHealthRegenBonus = 0;
+        appliedCritDamageBonus = 0;
+        appliedCritChanceBonus = 0;
+        appliedDodgeBonus = 0;
+        appliedHarvestingBonus = 0;
+        appliedCurseBonus = 0;
+
+        OnStatsChanged?.Invoke();
+    }
 }

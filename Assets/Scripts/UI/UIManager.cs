@@ -120,6 +120,14 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    public void OnLoadButton()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.shouldLoadSavedRun = true;
+        }
+        SceneManager.LoadScene("Game");
+    }
 
     // Vuelve al menú base limpiando todos los paneles emergentes de la Pila
 

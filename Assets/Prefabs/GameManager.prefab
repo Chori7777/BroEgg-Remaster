@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1080648223553978431
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3338932012627416479}
+  - component: {fileID: 7638373676791797604}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3338932012627416479
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1080648223553978431}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7638373676791797604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1080648223553978431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a916d6b2a76a8d2439a7fc70dcfe9d07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  playerStats: {fileID: 0}
+  weaponInventory: {fileID: 0}
+  objectInventory: {fileID: 0}
+  allWeaponPrefabs:
+  - {fileID: 6727152193817021128, guid: 8113f91caea72c74da4949ddfc1ffa42, type: 3}
+  - {fileID: 6727152193817021128, guid: e36e8a9f1bbc6834581ca32acfcf9fd3, type: 3}
+  - {fileID: 6727152193817021128, guid: d8e468cdb2dbe34479885a7eabbf83ef, type: 3}
+  - {fileID: 6727152193817021128, guid: 65095a5deee44ff4d8365a6c1fbbd1cc, type: 3}
+  - {fileID: 6727152193817021128, guid: a6cada9d5ecf7ab46b7771dc7bc84ebb, type: 3}
+  - {fileID: 6727152193817021128, guid: 0c3207e530ea9ce448a5239813ee427d, type: 3}
+  allShopObjects:
+  - {fileID: 11400000, guid: cfc5d210dbba52d41a27195586220dd3, type: 2}
+  - {fileID: 11400000, guid: 701d896d6b055664ab9da043e98e37e3, type: 2}
+  - {fileID: 11400000, guid: 5d0fa1a8438c6dc489b5f1d867a20a77, type: 2}
+  - {fileID: 11400000, guid: c16113c7d38bb93489e158d593849a51, type: 2}
+  - {fileID: 11400000, guid: 4bcc4458ce13770468e5510c893b8375, type: 2}
+  - {fileID: 11400000, guid: 4248ac953e3ad5749b19b4474c33221e, type: 2}
+  - {fileID: 11400000, guid: 0cb82bb8e6657f44ca5ffc8385c3b0e6, type: 2}
+  - {fileID: 11400000, guid: 4c448abb3f7a8a14e8f9f31a7cc882e6, type: 2}

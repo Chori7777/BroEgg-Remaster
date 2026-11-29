@@ -173,6 +173,7 @@ public class ShopManager : MonoBehaviour
     public void OfferReroll()
     {
         if (!IsOpen) return;
+        if (rerollCount >= rerollLimit) return;
 
         availableOffers.Clear();
 

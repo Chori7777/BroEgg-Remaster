@@ -40983,7 +40983,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: shopList.Array.size
-      value: 13
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'gunList.Array.data[0]'
@@ -41061,6 +41061,66 @@ PrefabInstance:
       propertyPath: 'shopList.Array.data[12]'
       value: 
       objectReference: {fileID: 11400000, guid: 5e515c4ef3e2fb24f8b3020a2a25ac09, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[13]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000001, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[14]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000002, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[15]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000003, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[16]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000004, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[17]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000005, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[18]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000006, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[19]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000007, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[20]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000008, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[21]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000009, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[22]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000a, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[23]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000b, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[24]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000c, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[25]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000d, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[26]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000e, type: 2}
+    - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
+      propertyPath: 'shopList.Array.data[27]'
+      value:
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000f, type: 2}
     - target: {fileID: 6032054013691886529, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.0866

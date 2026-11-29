@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7f0311132eba124c97c28bdbf0a271d, type: 3}
+  m_Name: OBJ_15
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
+  id: "15"
+  displayName: "15"
+  description: 
+  icon: {fileID: 0}
+  price: 160
+  objectType: 3
+  baseHealth: -35
+  baseArmor: 0
+  baseHealthRegeneration: -3
+  baseDamage: 3
+  baseCritDamage: 0
+  baseCriticalChance: 4
+  baseSpeed: 0
+  baseDodgeChance: 0
+  baseHarvesting: 0
+  baseCurse: 0
+  sellPriceRatio: 0.5

@@ -67,13 +67,20 @@ public class WeaponController : MonoBehaviour, IWeapon
 
     private void TryInitStats()
     {
+
         if (stats == null)
         {
             stats = GetComponentInParent<PlayerStats>();
-            if (stats != null)
+            if (stats == null)
             {
-                playerCollider = stats.GetComponent<Collider2D>();
+                // Fallback por si el arma vive en otro contenedor de la escena
+                stats = FindFirstObjectByType<PlayerStats>();
             }
+        }
+
+        if (stats != null && playerCollider == null)
+        {
+            playerCollider = stats.GetComponent<Collider2D>();
         }
     }
     public void shoot()

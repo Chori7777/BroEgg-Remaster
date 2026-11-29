@@ -1,20 +1,18 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-
-    [Header("Referencias de Escena")]
-    [SerializeField] private PlayerStats playerStats;
-    [SerializeField] private InventaryWeapons weaponInventory;
-    [SerializeField] private InventaryManager objectInventory;
-
     public bool shouldLoadSavedRun;
 
-    [Header("Catálogos para reconstruir por ID")]
-    [SerializeField] private WeaponController[] allWeaponPrefabs;
+    [SerializeField] private PlayerStats playerStats;
+    [SerializeField] private PlayerGold playerGold;
+    [SerializeField] private InventaryWeapons weaponInventory;
+    [SerializeField] private InventaryManager objectInventory;
+    [SerializeField] private FactoryWeapon factoryWeapon;
+    [SerializeField] private Transform weaponHolder;
+
     [SerializeField] private ObjectShopData[] allShopObjects;
 
     private void Awake()
@@ -30,12 +28,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void SaveRun(int currentWave, int currentGold)
+    public void SaveRun(int currentRound, int currentGold)
     {
         GameSaveData data = new GameSaveData
         {
-            currentRound = currentWave,
-            gold = currentGold,
+            currentRound = currentRound,
+            gold = playerGold != null ? playerGold.CurrentGold : currentGold,
 
             maxHealth = playerStats.MaxHealth,
             health = playerStats.Health,
@@ -66,51 +64,69 @@ public class GameManager : MonoBehaviour
         GameSaveData data = SaveSystem.Load();
         if (data == null) return;
 
-        // 1. Cargamos las stats guardadas (que ya incluyen las mejoras compradas)
-        playerStats.LoadFromSave(data);
-
-        // 2. Reconstruimos las armas (en el orden correcto para no sumar doble bono en PlayerStats)
-        weaponInventory.ClearWeapons();
-        if (data.weaponIds != null)
+        if (playerGold != null)
         {
-            foreach (string id in data.weaponIds)
+            playerGold.SetGold(data.gold);
+        }
+
+        if (playerStats != null)
+        {
+            playerStats.LoadFromSave(data);
+        }
+
+        if (weaponInventory != null && factoryWeapon != null)
+        {
+            weaponInventory.ClearWeapons();
+            if (data.weaponIds != null)
             {
-                WeaponController prefab = FindWeaponPrefabById(id);
-                if (prefab != null)
+                foreach (string id in data.weaponIds)
                 {
-                    // Instanciala como hija del contenedor de armas de tu player (igual que cuando la comprás)
-                    WeaponController instance = Instantiate(prefab, weaponInventory.transform);
-                    weaponInventory.AddWeapon(instance);
+                    if (string.IsNullOrEmpty(id)) continue;
+
+                    WeaponController weapon = factoryWeapon.CreateWeapon(id, weaponHolder.position);
+                    if (weapon != null)
+                    {
+                        weapon.transform.SetParent(weaponHolder, false);
+                        weapon.transform.localPosition = Vector3.zero;
+                        weaponInventory.AddWeapon(weapon);
+                    }
                 }
             }
         }
 
-        // 3. Reconstruimos los objetos pasivos (solo sincronizamos los bonos ya incluidos en data)
-        foreach (string objId in data.ownedObjectIds)
+       
+        if (objectInventory != null && data.ownedObjectIds != null)
         {
-            ObjectShopData objData = FindObjectById(objId);
-            if (objData != null)
+            foreach (string objId in data.ownedObjectIds)
             {
-                objectInventory.TryAdd(objData);
+                ObjectShopData objData = FindObjectById(objId);
+                if (objData != null)
+                {
+                    objectInventory.TryAddSilent(objData);
+                }
+                else
+                {
+                    Debug.LogWarning("no se encontró ObjectShopData con id '{objId}' en allShopObjects.");
+                }
             }
+
+            if (playerStats != null)
+            {
+                playerStats.SyncObjectBonusesWithoutAdding();
+            }
+            objectInventory.NotifyInventoryChanged(); 
         }
 
-        // 4. Restaurás ronda y oro en tus respectivos managers
-        // waveManager.SetWave(data.currentWave);
-        // goldManager.SetGold(data.gold);
-    }
-
-    private WeaponController FindWeaponPrefabById(string id)
-    {
-        foreach (var w in allWeaponPrefabs)
+        
+        if (LevelManager.Instance != null && data.currentRound > 0)
         {
-            if (w != null && w.WeaponData.IdWeapon == id) return w;
+            LevelManager.Instance.RestoreToRound(data.currentRound);
         }
-        return null;
     }
 
     private ObjectShopData FindObjectById(string id)
     {
+        if (allShopObjects == null) return null;
         foreach (var o in allShopObjects)
         {
             if (o != null && o.id == id) return o;
@@ -118,11 +134,20 @@ public class GameManager : MonoBehaviour
         return null;
     }
 
-    public void RegisterPlayer(PlayerStats stats, InventaryWeapons weapons, InventaryManager objects)
+    public void RegisterPlayer(
+        PlayerStats stats,
+        PlayerGold gold,
+        InventaryWeapons weapons,
+        InventaryManager objects,
+        FactoryWeapon factory,
+        Transform holder)
     {
         playerStats = stats;
+        playerGold = gold;
         weaponInventory = weapons;
         objectInventory = objects;
+        factoryWeapon = factory;
+        weaponHolder = holder;
 
         if (shouldLoadSavedRun)
         {

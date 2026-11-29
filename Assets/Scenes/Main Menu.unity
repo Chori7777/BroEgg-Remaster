@@ -7505,6 +7505,70 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: allShopObjects.Array.size
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[8]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000001, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[9]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000002, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[10]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000003, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[11]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000004, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[12]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000005, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[13]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000006, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[14]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000007, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[15]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000008, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[16]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000009, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[17]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000a, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[18]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000b, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[19]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000c, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[20]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000d, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[21]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000e, type: 2}
+    - target: {fileID: 7638373676791797604, guid: 77ca3f6025aa6a4438cc6e18601ad916, type: 3}
+      propertyPath: 'allShopObjects.Array.data[22]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

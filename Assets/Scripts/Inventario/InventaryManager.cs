@@ -53,6 +53,16 @@ public class InventaryManager : MonoBehaviour
         OnInventoryChanged?.Invoke();
         return true;
     }
+    public bool TryAddSilent(ObjectShopData item)
+    {
+        if (item == null || string.IsNullOrWhiteSpace(item.id)) return false;
+        return ownedObjects.TryAdd(item.id, item);
+    }
+
+    public void NotifyInventoryChanged()
+    {
+        OnInventoryChanged?.Invoke();
+    }
 
     public bool TryRemove(string id)
     {

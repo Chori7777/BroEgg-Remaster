@@ -9,6 +9,11 @@ public static class DamageCalculator
 
     public static int CalculateDamage(PlayerStats stats, int weaponDamage)
     {
+        if (stats == null)
+        {
+            Debug.Log("Devolvi daño de arma solamente");
+            return weaponDamage;
+        }
         int baseDamage = (stats.Damage) + weaponDamage;
         bool isCritical = Random.Range(0, 100) < stats.CriticalChance;
         return isCritical ? baseDamage + stats.CritDamage : baseDamage;

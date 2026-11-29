@@ -295,7 +295,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -142.39996}
-  m_SizeDelta: {x: -1196.323, y: -574.72}
+  m_SizeDelta: {x: -1297.899, y: -574.72}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &397421961
 MonoBehaviour:
@@ -382,8 +382,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: -0.000091552734}
-  m_SizeDelta: {x: -43.047455, y: -38.188446}
+  m_AnchoredPosition: {x: 0, y: 0.000005722046}
+  m_SizeDelta: {x: -21.524, y: -19.094}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &399035812
 MonoBehaviour:
@@ -405,7 +405,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Load Game
+  m_text: Cargar Partida
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
   m_sharedMaterial: {fileID: -409138383983868271, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
@@ -432,10 +432,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
+  m_fontSize: 24
   m_fontSizeBase: 24
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -1447,8 +1447,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.999992, y: 117.00001}
-  m_SizeDelta: {x: 190.595, y: 46.388}
+  m_AnchoredPosition: {x: -0.0000032186508, y: 126.85202}
+  m_SizeDelta: {x: 216.38, y: 52.664}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &891271069
 MonoBehaviour:
@@ -1753,8 +1753,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1, y: 22}
-  m_SizeDelta: {x: 190.595, y: 46.388}
+  m_AnchoredPosition: {x: 0, y: 19}
+  m_SizeDelta: {x: 216.38, y: 52.664}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1240076950
 MonoBehaviour:
@@ -1912,7 +1912,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0000038147, y: -114.488}
+  m_AnchoredPosition: {x: -0.0000038147, y: -192}
   m_SizeDelta: {x: 190.595, y: 62.76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1341869439
@@ -2059,7 +2059,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -104.599976}
+  m_AnchoredPosition: {x: 0, y: -104.6001}
   m_SizeDelta: {x: -934.34, y: -499.114}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1371227677
@@ -6983,8 +6983,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: -0.000091552734}
-  m_SizeDelta: {x: -43.047455, y: -38.188446}
+  m_AnchoredPosition: {x: -0.000030517578, y: 0.0000038146973}
+  m_SizeDelta: {x: -13.537, y: -33.648}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1485881998
 MonoBehaviour:
@@ -7006,9 +7006,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'New Game
-
-'
+  m_text: Nueva Partida
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
   m_sharedMaterial: {fileID: -409138383983868271, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
@@ -7035,10 +7033,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
-  m_fontSizeBase: 24
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -7400,10 +7398,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 63.1
-  m_fontSizeBase: 24
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -7748,8 +7746,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.999992, y: -112.99999}
-  m_SizeDelta: {x: 190.595, y: 46.388}
+  m_AnchoredPosition: {x: -0.0000032186508, y: -134.26299}
+  m_SizeDelta: {x: 216.38, y: 52.664}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1685537152
 MonoBehaviour:
@@ -7915,7 +7913,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Close
+  m_text: Cerrar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
   m_sharedMaterial: {fileID: -409138383983868271, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
@@ -7942,10 +7940,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24.55
-  m_fontSizeBase: 24
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -8032,8 +8030,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2.7982, y: -342.67642}
-  m_SizeDelta: {x: 258.81, y: 68.6504}
+  m_AnchoredPosition: {x: -0.00017977, y: -346.524}
+  m_SizeDelta: {x: 253.21, y: 60.953}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1828644290
 MonoBehaviour:
@@ -8427,9 +8425,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Close
-
-'
+  m_text: Cerrar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
   m_sharedMaterial: {fileID: -409138383983868271, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
@@ -8456,10 +8452,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
-  m_fontSizeBase: 24
+  m_fontSize: 25
+  m_fontSizeBase: 25
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -8769,7 +8765,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 97}
+  m_AnchoredPosition: {x: 0, y: 75}
   m_SizeDelta: {x: 988.6809, y: 260.4127}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2073263333
@@ -8792,10 +8788,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: JUEGO HECHO POR NICOLAS MIARA
+  m_text: "Nicol\xE1s Miara\nCarlos Viloria\nNicolas Perez\nThiago Meza"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
+  m_sharedMaterial: {fileID: -409138383983868271, guid: 590c9e1b75e1f8b448328074c0fab0e2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8819,7 +8815,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
+  m_fontSize: 62.65
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1

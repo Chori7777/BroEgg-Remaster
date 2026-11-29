@@ -973,13 +973,13 @@ MonoBehaviour:
     Time: 33
     WaveRate: 5
     music: 3
-    enemyProbabilities:
-    - EnemyId: Ghost
-      Probability: 100
+    bossId: Knight
+    enemyProbabilities: []
   - EnemiesPerWave: 18
     Time: 20
     WaveRate: 5
     music: 2
+    bossId: 
     enemyProbabilities:
     - EnemyId: Ghost
       Probability: 95
@@ -989,6 +989,7 @@ MonoBehaviour:
     Time: 25
     WaveRate: 5
     music: 2
+    bossId: 
     enemyProbabilities:
     - EnemyId: Ghost
       Probability: 60
@@ -998,6 +999,7 @@ MonoBehaviour:
     Time: 30
     WaveRate: 5
     music: 4
+    bossId: 
     enemyProbabilities:
     - EnemyId: Ghost
       Probability: 30
@@ -1009,6 +1011,7 @@ MonoBehaviour:
     Time: 35
     WaveRate: 4
     music: 4
+    bossId: 
     enemyProbabilities:
     - EnemyId: Ghost
       Probability: 50
@@ -1020,6 +1023,7 @@ MonoBehaviour:
     Time: 40
     WaveRate: 4
     music: 5
+    bossId: 
     enemyProbabilities:
     - EnemyId: Ghost
       Probability: 30
@@ -1035,6 +1039,7 @@ MonoBehaviour:
     Time: 40
     WaveRate: 4
     music: 5
+    bossId: 
     enemyProbabilities:
     - EnemyId: Ghost
       Probability: 30
@@ -15660,6 +15665,7 @@ MonoBehaviour:
   - {fileID: 9120076383525775376, guid: 5490c36444a1b9244befc170c82d14ab, type: 3}
   - {fileID: 5763469596037733855, guid: 63eea95c265f4a546b0d553622e2dee3, type: 3}
   - {fileID: 3335877043237586076, guid: ea40a3c6bd4917f45b363c1c1a9b7e0f, type: 3}
+  - {fileID: 423124722789698581, guid: 6a2fa849af6886c40abe2839b46086f1, type: 3}
   pool: {fileID: 1506191177}
 --- !u!4 &1296118800
 Transform:
@@ -41063,63 +41069,63 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 5e515c4ef3e2fb24f8b3020a2a25ac09, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[13]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000001, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[14]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000002, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[15]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000003, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[16]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000004, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[17]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000005, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[18]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000006, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[19]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000007, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[20]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000008, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[21]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b210000000000009, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[22]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000a, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[23]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000b, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[24]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000c, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[25]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000d, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[26]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000e, type: 2}
     - target: {fileID: 4307846656239576062, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: 'shopList.Array.data[27]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: e9b74f125a6c4d38b21000000000000f, type: 2}
     - target: {fileID: 6032054013691886529, guid: 6f1e1ea32bdbfce4096687cef9a6ceed, type: 3}
       propertyPath: m_LocalPosition.x

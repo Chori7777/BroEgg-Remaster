@@ -79,7 +79,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
 
 
-    public void TakeDamage(int damage)
+    public virtual void TakeDamage(int damage)
     {
         stats.TakeDamage(damage);
 
@@ -117,4 +117,5 @@ public class Enemy : MonoBehaviour, IDamageable
         FlipTowardsPlayer();
     }
 
+    public virtual void SetPool(EnemyBulletPool pool) { }
 }

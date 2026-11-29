@@ -14,5 +14,6 @@ public class WaveData
     public float Time;
     public float WaveRate;
     public SoundID music;
+    public string bossId;
     public List<EnemyProbability> enemyProbabilities; // Aca junto esos dos datos para guardarlos en una lista asi no creo un string y float 
 }

@@ -21,6 +21,11 @@ namespace ED262C
         [SerializeField] private float WarningTime = 1.0f;
         [SerializeField] private float MinSpawnDistance = 3.0f;
 
+        void Awake()  
+        {
+            factoryEnemy = GetComponent<FactoryEnemy>();
+            player = GameObject.FindGameObjectWithTag("Player").transform;
+        }
         void Start()
         {
             factoryEnemy = GetComponent<FactoryEnemy>();
@@ -30,7 +35,11 @@ namespace ED262C
         void Update()
         {
         }
-
+        public void SpawnBoss(string bossId)
+        {
+            GenerateDynamicSpawnPoints(1);
+            StartCoroutine(SpawnConAviso(bossId, ChooseValidSpawn()));
+        }
         public void spawnWave(int count, List<EnemyProbability> probabilities)
         {
             // 1. Generamos los puntos candidatos en tiempo de ejecución usando solo SimpleArrayList
@@ -138,8 +147,11 @@ namespace ED262C
             Destroy(notice);
 
             Enemy enemy = factoryEnemy.CreateEnemy(enemyId, positionSpawn);
-            Debug.Log("Enemigo creado: " + (enemy != null));
-
+            if (enemy == null)
+            {
+                LevelManager.Instance.BossAlive = false; // evita que la oleada quede trabada
+                yield break;
+            }
             enemy.Initialize(LevelManager.Instance.CurrentRound);
         }
 

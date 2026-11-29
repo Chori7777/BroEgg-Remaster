@@ -84,7 +84,7 @@ public class PathfindingManager : MonoBehaviour
                 // Guarda true solo si hay piso Y NO hay obstáculo, en el cajón único
 
                 walkableCells[y * cellsWide + x] = hasFloor && !hasObstacle; //walkableCell es true si el tile es un floor y no tiene obstaculo
-                
+
                 //hacer walkableCells[y * cellsWide + x] es lo mismo que hacer walkableCells[cellsHigh ,cellsWide] si fuera bidimensional, pero de esta forma es mas optimo, mas prolijo de escribir y mas seguro de manejar
             }
         }
@@ -177,8 +177,8 @@ public class PathfindingManager : MonoBehaviour
 
         playerNode = origin;
         table = DijkstraSolver.GetAllShortestPath(playerNode, graph); //El algoritmo devuelve una tabla gigante que contiene, para cada nodo del mapa, dos datos cruciales
-                                                              //1 - Cuánto cuesta llegar al jugador desde ese nodo.
-                                                              //2 - Cuál es el nodo siguiente al que hay que moverse(el "próximo paso").
+                                                                      //1 - Cuánto cuesta llegar al jugador desde ese nodo.
+                                                                      //2 - Cuál es el nodo siguiente al que hay que moverse(el "próximo paso").
     }
 
     public Vector2 GetDirection(Vector3 from, Vector3 to) //Dijkstra
@@ -245,7 +245,7 @@ public class PathfindingManager : MonoBehaviour
         Vector3Int cell = floorTilemap.WorldToCell(worldPosition);
         int x = cell.x - originX;
         int y = cell.y - originY;
-        return new Vector2Int(x,y);
+        return new Vector2Int(x, y);
     }
 
 
@@ -282,5 +282,12 @@ public class PathfindingManager : MonoBehaviour
         if (candidate != null) return candidate;
 
         return null;
+    }
+
+    public bool IsWalkable(Vector3 worldPosition)
+    {
+        if (nodes == null) return false;
+        Vector2Int block = WorldToBlock(worldPosition);
+        return GetNode(block.x, block.y) != null;
     }
 }

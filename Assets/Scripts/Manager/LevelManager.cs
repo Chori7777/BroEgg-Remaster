@@ -6,6 +6,7 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(-100)]
 public class LevelManager : MonoBehaviour
 {
+
     //  SINGLETON 
     private static LevelManager instance;
     public static LevelManager Instance => instance;
@@ -56,10 +57,28 @@ public class LevelManager : MonoBehaviour
 
     public int CurrentRound => currentRound;
 
-    
+    private bool bossAlive;
+    public bool BossAlive
+    {
+        get => bossAlive;
+        set
+        {
+            bossAlive = value;
+            Debug.Log("[BossAlive] = " + value + "\n" + System.Environment.StackTrace);
+        }
+    }
+
+    public void OnBossDefeated()
+    {
+        BossAlive = false;
+        TimeRemaining = 0f; // la oleada termina al morir el jefe
+    }
+
+    // EnemySpawnerManager
 
     private void Awake()
     {
+
         if (instance == null)
         {
             instance = this;

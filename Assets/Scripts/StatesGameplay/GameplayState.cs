@@ -13,6 +13,15 @@ public class GameplayState : IState
         levelManager.TimeRemaining = levelManager.CurrentWave.Time;
         spawnTimer = levelManager.CurrentWave.WaveRate;
 
+        // Jefe: solo se pide UNA vez, al empezar la oleada
+        levelManager.BossAlive = false;
+        string bossId = levelManager.CurrentWave.bossId;
+        if (!string.IsNullOrEmpty(bossId))
+        {
+            levelManager.BossAlive = true;
+            levelManager.enemySpawnerManager.SpawnBoss(bossId);
+        }
+
         if (CheckpointManager.Instance != null)
         {
             CheckpointManager.Instance.SaveCheckpoint();
@@ -23,18 +32,16 @@ public class GameplayState : IState
     {
         levelManager.TimeRemaining -= Time.deltaTime;
 
-        if (levelManager.TimeRemaining <= 0)
+        // La oleada no cierra mientras el jefe siga vivo
+        if (levelManager.TimeRemaining <= 0 && !levelManager.BossAlive)
         {
-            // AQUÍ ESTÁ EL CAMBIO CLAVE:
             if (levelManager.HasMoreWaves())
             {
-                // Todavía hay juego por delante: ir a la tienda
                 levelManager.shopPanel.gameObject.SetActive(true);
                 levelManager.levelStateMachine.ChangeState(levelManager.levelStateMachine.Shop);
             }
             else
             {
-                // Se acabaron las oleadas: Pantalla de Victoria
                 levelManager.levelStateMachine.ChangeState(levelManager.levelStateMachine.Victory);
             }
             return;
@@ -44,8 +51,12 @@ public class GameplayState : IState
 
         if (spawnTimer <= 0)
         {
-            levelManager.enemySpawnerManager.spawnWave(levelManager.CurrentWave.EnemiesPerWave, levelManager.CurrentWave.enemyProbabilities);
-            spawnTimer = levelManager.CurrentWave.WaveRate;
+            WaveData wave = levelManager.CurrentWave;
+            if (wave.enemyProbabilities != null && wave.enemyProbabilities.Count > 0 && wave.EnemiesPerWave > 0)
+            {
+                levelManager.enemySpawnerManager.spawnWave(wave.EnemiesPerWave, wave.enemyProbabilities);
+            }
+            spawnTimer = wave.WaveRate;
         }
     }
 

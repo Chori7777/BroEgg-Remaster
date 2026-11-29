@@ -18,8 +18,8 @@ MonoBehaviour:
   baseSpeed: 2
   goldDrop: 5
   isBoss: 0
-  healthScaling: 0
-  armorScaling: 0
-  damageScaling: 0
-  speedScaling: 0
-  goldDropScaling: 0
+  healthScaling: 6
+  armorScaling: 6
+  damageScaling: 6
+  speedScaling: 6
+  goldDropScaling: 6

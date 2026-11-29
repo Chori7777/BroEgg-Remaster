@@ -5,18 +5,21 @@ public class EnemyStats : MonoBehaviour
 {
     [SerializeField] private EnemyData enemyData;
 
+    [SerializeField] private int maxHealth;
     [SerializeField] private int health;
     [SerializeField] private int armor;
     [SerializeField] private int damage;
     [SerializeField] private int speed;
     [SerializeField] private int enemyGoldDrop;
-    [SerializeField] private bool isBoss;
+
 
    
 
     //Gets
 
     public int Health => health;
+
+    public int MaxHealth => maxHealth;
     public int Armor => armor;
     public int Speed => speed; 
     public int EnemyGoldDrop => enemyGoldDrop;
@@ -32,14 +35,12 @@ public class EnemyStats : MonoBehaviour
             Debug.LogError("EnemyData no asignado en " + gameObject.name);
             return;
         }
-
+        maxHealth= Mathf.RoundToInt(enemyData.BaseHealth*(1+ (enemyData.HealthScaling/100f)*(round-1)));
         health = Mathf.RoundToInt(enemyData.BaseHealth*(1+ (enemyData.HealthScaling/100f)*(round-1)));
         armor = Mathf.RoundToInt(enemyData.BaseArmor*(1+ (enemyData.ArmorScaling/100f)*(round-1)));
         damage = Mathf.RoundToInt(enemyData.BaseDamage*(1+ (enemyData.DamageScaling/100f)*(round-1)));
         speed = Mathf.RoundToInt(enemyData.BaseSpeed*(1+ (enemyData.SpeedScaling/100f)*(round-1)));
         enemyGoldDrop= Mathf.RoundToInt(enemyData.GoldDrop*(1+ (enemyData.GoldDropScaling/100f)*(round-1)));
-
-        isBoss = enemyData.IsBoss;
     }
     public void TakeDamage(int damage)
     {

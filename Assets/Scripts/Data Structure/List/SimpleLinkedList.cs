@@ -160,7 +160,21 @@ namespace ED262C
 
         public T[] ToArray()
         {
-            throw new System.NotImplementedException();
+            // Este es el array que devolvemos
+            T[] result = new T[count];
+
+            // Empezamos desde el primer nodo, pasamos uno por uno
+            LinkedNode<T> current = first;
+            for (int i = 0; i < count; i++)
+            {
+                // Guardamos lo que esta en este nodo, en el indice actual
+                result[i] = current.value;
+
+                // Pasamos al siguiente
+                current = current.next;
+            }
+
+            return result;
         }
 
         // Usamos esta funcion para el indexer, Remove, Insert, etc.

@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: a5e89e762b2393f4d80563e51faec650
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7026550064413290061
+    second: DemonWarrior-Sheet_0
+  - first:
+      213: -6281070683915347521
+    second: DemonWarrior-Sheet_1
+  - first:
+      213: 6977971962304522904
+    second: DemonWarrior-Sheet_2
+  - first:
+      213: 4171046834153661750
+    second: DemonWarrior-Sheet_3
+  - first:
+      213: 4396211777784012780
+    second: DemonWarrior-Sheet_4
+  - first:
+      213: -1635327798014808048
+    second: DemonWarrior-Sheet_5
+  - first:
+      213: -6603609443086915863
+    second: DemonWarrior-Sheet_6
+  - first:
+      213: 2788572106064732159
+    second: DemonWarrior-Sheet_7
+  - first:
+      213: 5701186678491641289
+    second: DemonWarrior-Sheet_8
+  - first:
+      213: 3813303572075422556
+    second: DemonWarrior-Sheet_9
+  - first:
+      213: -7157881399132442805
+    second: DemonWarrior-Sheet_10
+  - first:
+      213: -1871943912420456866
+    second: DemonWarrior-Sheet_11
+  - first:
+      213: -3371401838817274838
+    second: DemonWarrior-Sheet_12
+  - first:
+      213: 3715611656041712810
+    second: DemonWarrior-Sheet_13
+  - first:
+      213: -3517978460470210869
+    second: DemonWarrior-Sheet_14
+  - first:
+      213: -3449974802162537051
+    second: DemonWarrior-Sheet_15
+  - first:
+      213: 3392019188489188559
+    second: DemonWarrior-Sheet_16
+  - first:
+      213: 4704384578868841372
+    second: DemonWarrior-Sheet_17
+  - first:
+      213: -3454408505430700610
+    second: DemonWarrior-Sheet_18
+  - first:
+      213: -18932467714841795
+    second: DemonWarrior-Sheet_19
+  - first:
+      213: 1818272566038062279
+    second: DemonWarrior-Sheet_20
+  - first:
+      213: 1921776887089142741
+    second: DemonWarrior-Sheet_21
+  - first:
+      213: -3304335613793708461
+    second: DemonWarrior-Sheet_22
+  - first:
+      213: -6927412808882621406
+    second: DemonWarrior-Sheet_23
+  - first:
+      213: -6658512003696104956
+    second: DemonWarrior-Sheet_24
+  - first:
+      213: 1387673012178649777
+    second: DemonWarrior-Sheet_25
+  - first:
+      213: -1902634513070364012
+    second: DemonWarrior-Sheet_26
+  - first:
+      213: 521095228714713793
+    second: DemonWarrior-Sheet_27
+  - first:
+      213: 8995906027105531072
+    second: DemonWarrior-Sheet_28
+  - first:
+      213: 8528238054175427947
+    second: DemonWarrior-Sheet_29
+  - first:
+      213: -2875197317479406625
+    second: DemonWarrior-Sheet_30
+  - first:
+      213: 4406859591783437409
+    second: DemonWarrior-Sheet_31
+  - first:
+      213: -1776724131312343942
+    second: DemonWarrior-Sheet_32
+  - first:
+      213: -6120376679637889353
+    second: DemonWarrior-Sheet_33
+  - first:
+      213: 4335099122631554688
+    second: DemonWarrior-Sheet_34
+  - first:
+      213: 7646941488211721887
+    second: DemonWarrior-Sheet_35
+  - first:
+      213: 2674945360705223813
+    second: DemonWarrior-Sheet_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e2ad92e02538160800000000000000
+      internalID: 7026550064413290061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 480
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb91b14dd7725d8a0800000000000000
+      internalID: -6281070683915347521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 480
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89aebc1678cb6d060800000000000000
+      internalID: 6977971962304522904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 480
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6352f3b1ff882e930800000000000000
+      internalID: 4171046834153661750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 480
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cef543cd15b720d30800000000000000
+      internalID: 4396211777784012780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 010710438062e49e0800000000000000
+      internalID: -1635327798014808048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 320
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6a36de2344b54a0800000000000000
+      internalID: -6603609443086915863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fff1d845e8ff2b620800000000000000
+      internalID: 2788572106064732159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 320
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5fea1f31fae1f40800000000000000
+      internalID: 5701186678491641289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c53a84225639be430800000000000000
+      internalID: 3813303572075422556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4fa554aac81aac90800000000000000
+      internalID: -7157881399132442805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5649bcfde48506e0800000000000000
+      internalID: -1871943912420456866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a24923ad3ef5631d0800000000000000
+      internalID: -3371401838817274838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaccaa17d11809330800000000000000
+      internalID: 3715611656041712810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce8230ba31ad2fc0800000000000000
+      internalID: -3517978460470210869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DemonWarrior-Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5adad09323a3f10d0800000000000000
+      internalID: -3449974802162537051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 887dd78807a2bc24e82727314469df07
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":160.0,"y":160.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      DemonWarrior-Sheet_0: 7026550064413290061
+      DemonWarrior-Sheet_1: -6281070683915347521
+      DemonWarrior-Sheet_10: -7157881399132442805
+      DemonWarrior-Sheet_11: -1871943912420456866
+      DemonWarrior-Sheet_12: -3371401838817274838
+      DemonWarrior-Sheet_13: 3715611656041712810
+      DemonWarrior-Sheet_14: -3517978460470210869
+      DemonWarrior-Sheet_15: -3449974802162537051
+      DemonWarrior-Sheet_2: 6977971962304522904
+      DemonWarrior-Sheet_3: 4171046834153661750
+      DemonWarrior-Sheet_4: 4396211777784012780
+      DemonWarrior-Sheet_5: -1635327798014808048
+      DemonWarrior-Sheet_6: -6603609443086915863
+      DemonWarrior-Sheet_7: 2788572106064732159
+      DemonWarrior-Sheet_8: 5701186678491641289
+      DemonWarrior-Sheet_9: 3813303572075422556
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class AudioManager : MonoBehaviour
 {
@@ -25,7 +26,7 @@ public class AudioManager : MonoBehaviour
     [Range(0f, 1f)][SerializeField] private float sfxVolumeMaster = 1f;
 
 
-    private float activeMusicEntryVolume = 1f;
+    private readonly Dictionary<AudioSource, float> sourceLevels = new();
 
 
     private AudioClip pausedMusicClip;
@@ -40,6 +41,10 @@ public class AudioManager : MonoBehaviour
 
         BuildSFXPool();
         activeMusicSource = musicSourceA;
+        sourceLevels[musicSourceA] = musicSourceA.volume;
+        sourceLevels[musicSourceB] = musicSourceB.volume;
+        SetMusicVolume(SettingsManager.MusicVolume);
+        SetSFXVolume(SettingsManager.SFXVolume);
     }
 
     // Volumen maestro 
@@ -48,16 +53,16 @@ public class AudioManager : MonoBehaviour
     public void SetMusicVolume(float vol)
     {
         musicVolumeMaster = Mathf.Clamp01(vol);
-        // Aplica inmediatamente a la source activa
-        if (activeMusicSource != null)
-            activeMusicSource.volume = activeMusicEntryVolume * musicVolumeMaster;
+        musicSourceA.volume = sourceLevels[musicSourceA] * musicVolumeMaster;
+        musicSourceB.volume = sourceLevels[musicSourceB] * musicVolumeMaster;
     }
 
     /// <summary>Llamado por SettingsManager cuando el slider de SFX cambia</summary>
     public void SetSFXVolume(float vol)
     {
         sfxVolumeMaster = Mathf.Clamp01(vol);
-        // Los SFX ya usarán el nuevo volumen en el próximo Play()
+        foreach (AudioSource source in sfxPool)
+            source.volume = sourceLevels[source] * sfxVolumeMaster;
     }
 
     public float GetMusicVolume() => musicVolumeMaster;
@@ -72,6 +77,7 @@ public class AudioManager : MonoBehaviour
 
         AudioSource source = GetNextSFXSource();
         source.clip = entry.clip;
+        sourceLevels[source] = entry.volume;
         source.volume = entry.volume * sfxVolumeMaster;
         source.loop = false;
         source.Play();
@@ -132,35 +138,35 @@ public class AudioManager : MonoBehaviour
         hasPausedMusic = false;
 
         if (crossfadeCoroutine != null) StopCoroutine(crossfadeCoroutine);
-        crossfadeCoroutine = StartCoroutine(CrossFadeFromTime(entry, resumeTime, fadeDuration));
+        crossfadeCoroutine = StartCoroutine(CrossFade(entry, fadeDuration, resumeTime));
     }
 
-    private IEnumerator CrossFade(AudioDatabase.AudioEntry entry, float duration)
+    private IEnumerator CrossFade(AudioDatabase.AudioEntry entry, float duration, float? startTime = null)
     {
         AudioSource outgoing = activeMusicSource;
         AudioSource incoming = outgoing == musicSourceA ? musicSourceB : musicSourceA;
 
-        activeMusicEntryVolume = entry.volume;
-
         incoming.clip = entry.clip;
-        incoming.volume = 0f;
+        SetMusicLevel(incoming, 0f);
         incoming.loop = entry.loop;
+        if (startTime.HasValue)
+            incoming.time = Mathf.Clamp(startTime.Value, 0f, Mathf.Max(0f, entry.clip.length - 0.01f));
         incoming.Play();
 
         float elapsed = 0f;
-        float startVol = outgoing.volume;
-        float targetVol = entry.volume * musicVolumeMaster;
+        float startVol = sourceLevels[outgoing];
 
         while (elapsed < duration)
         {
             float t = elapsed / duration;
-            incoming.volume = Mathf.Lerp(0f, targetVol, t);
-            outgoing.volume = Mathf.Lerp(startVol, 0f, t);
+            SetMusicLevel(incoming, Mathf.Lerp(0f, entry.volume, t));
+            SetMusicLevel(outgoing, Mathf.Lerp(startVol, 0f, t));
             elapsed += Time.unscaledDeltaTime;
             yield return null;
         }
 
-        incoming.volume = targetVol;
+        SetMusicLevel(incoming, entry.volume);
+        SetMusicLevel(outgoing, 0f);
         outgoing.Stop();
         activeMusicSource = incoming;
         crossfadeCoroutine = null;
@@ -168,62 +174,37 @@ public class AudioManager : MonoBehaviour
 
     private IEnumerator FadeOut(AudioSource source, float duration)
     {
-        float startVol = source.volume;
+        float startVol = sourceLevels[source];
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            source.volume = Mathf.Lerp(startVol, 0f, elapsed / duration);
+            SetMusicLevel(source, Mathf.Lerp(startVol, 0f, elapsed / duration));
             elapsed += Time.unscaledDeltaTime;
             yield return null;
         }
+        SetMusicLevel(source, 0f);
         source.Stop();
     }
 
     private IEnumerator FadeOutAndPause(AudioSource source, float duration)
     {
-        float startVol = source.volume;
+        float startVol = sourceLevels[source];
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            source.volume = Mathf.Lerp(startVol, 0f, elapsed / duration);
+            SetMusicLevel(source, Mathf.Lerp(startVol, 0f, elapsed / duration));
             elapsed += Time.unscaledDeltaTime;
             yield return null;
         }
-        source.volume = 0f;
+        SetMusicLevel(source, 0f);
         source.Pause(); // Pause en vez de Stop: conserva el clip "vivo" en la fuente
         crossfadeCoroutine = null;
     }
 
-    private IEnumerator CrossFadeFromTime(AudioDatabase.AudioEntry entry, float startTime, float duration)
+    private void SetMusicLevel(AudioSource source, float level)
     {
-        AudioSource outgoing = activeMusicSource;
-        AudioSource incoming = outgoing == musicSourceA ? musicSourceB : musicSourceA;
-
-        activeMusicEntryVolume = entry.volume;
-
-        incoming.clip = entry.clip;
-        incoming.volume = 0f;
-        incoming.loop = entry.loop;
-        incoming.time = Mathf.Clamp(startTime, 0f, Mathf.Max(0f, entry.clip.length - 0.01f));
-        incoming.Play();
-
-        float elapsed = 0f;
-        float startVol = outgoing.volume;
-        float targetVol = entry.volume * musicVolumeMaster;
-
-        while (elapsed < duration)
-        {
-            float t = elapsed / duration;
-            incoming.volume = Mathf.Lerp(0f, targetVol, t);
-            outgoing.volume = Mathf.Lerp(startVol, 0f, t);
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        incoming.volume = targetVol;
-        outgoing.Stop();
-        activeMusicSource = incoming;
-        crossfadeCoroutine = null;
+        sourceLevels[source] = level;
+        source.volume = level * musicVolumeMaster;
     }
 
     // ─── Setup ───────────────────────────────────────────────────────
@@ -236,6 +217,7 @@ public class AudioManager : MonoBehaviour
             var go = new GameObject($"SFX_{i}");
             go.transform.SetParent(transform);
             sfxPool[i] = go.AddComponent<AudioSource>();
+            sourceLevels[sfxPool[i]] = 0f;
         }
     }
 }

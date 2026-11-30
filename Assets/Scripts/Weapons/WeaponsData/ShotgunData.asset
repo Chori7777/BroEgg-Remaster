@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   tier: 0
   shootingType: 2
+  reloadSound: 8
   idWeapon: Shotgun
-  baseDamage: 10
-  magazineSize: 8
+  baseDamage: 40
+  magazineSize: 12
   fireRate: 1
   reloadTime: 4
   weaponSprite: {fileID: -1068439443906237425, guid: 32bff1cb1917ccc42b20333da8ba2b46, type: 3}

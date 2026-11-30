@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   tier: 0
   shootingType: 0
+  reloadSound: 8
   idWeapon: SemiAuRifle
-  baseDamage: 20
-  magazineSize: 8
+  baseDamage: 50
+  magazineSize: 14
   fireRate: 0.9
   reloadTime: 0.8
   weaponSprite: {fileID: -5483469642606233201, guid: 32bff1cb1917ccc42b20333da8ba2b46, type: 3}

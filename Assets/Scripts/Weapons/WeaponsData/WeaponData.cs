@@ -12,7 +12,7 @@ public class WeaponData : ScriptableObject
 
     [SerializeField] private WeaponTier tier;
     [SerializeField] private ShootingType shootingType;
-
+    public SoundID reloadSound;
     [SerializeField] private string idWeapon;
 
     [SerializeField] private int baseDamage;

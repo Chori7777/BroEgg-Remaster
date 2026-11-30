@@ -16,12 +16,12 @@ MonoBehaviour:
   displayName: Dominno
   description: 
   icon: {fileID: -2228281330929224783, guid: f5c3e6da6fb423947a3451955c542dd2, type: 3}
-  price: 145
+  price: 180
   objectType: 0
-  baseHealth: 0
+  baseHealth: -40
   baseArmor: 0
-  baseHealthRegeneration: -5
-  baseDamage: 12
+  baseHealthRegeneration: -4
+  baseDamage: 4
   baseCritDamage: 0
   baseCriticalChance: 5
   baseSpeed: 0

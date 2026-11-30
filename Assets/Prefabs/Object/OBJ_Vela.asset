@@ -19,11 +19,11 @@ MonoBehaviour:
   price: 150
   objectType: 3
   baseHealth: -25
-  baseArmor: -2
-  baseHealthRegeneration: 15
+  baseArmor: 0
+  baseHealthRegeneration: 4
   baseDamage: 0
-  baseCritDamage: 50
-  baseCriticalChance: 12
+  baseCritDamage: 15
+  baseCriticalChance: 10
   baseSpeed: 0
   baseDodgeChance: 0
   baseHarvesting: 0

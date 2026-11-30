@@ -16,16 +16,16 @@ MonoBehaviour:
   displayName: Zifhrina
   description: 
   icon: {fileID: -7349606042115111091, guid: 7fcceda30353c4b48b73aa4e7a3ceb26, type: 3}
-  price: 40
+  price: 65
   objectType: 1
   baseHealth: 20
   baseArmor: 0
   baseHealthRegeneration: 0
   baseDamage: 0
-  baseCritDamage: 3
+  baseCritDamage: 4
   baseCriticalChance: 0
   baseSpeed: 0
-  baseDodgeChance: 10
+  baseDodgeChance: 4
   baseHarvesting: 0
   baseCurse: 0
   sellPriceRatio: 0.5

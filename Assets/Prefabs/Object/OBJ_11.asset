@@ -22,8 +22,8 @@ MonoBehaviour:
   baseArmor: 0
   baseHealthRegeneration: 0
   baseDamage: 0
-  baseCritDamage: 5
-  baseCriticalChance: 4
+  baseCritDamage: 10
+  baseCriticalChance: 8
   baseSpeed: 0
   baseDodgeChance: 0
   baseHarvesting: 0

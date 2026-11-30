@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Sal
   description: 
   icon: {fileID: -722884648397021377, guid: 47d15ca978955274b99db90139c371a6, type: 3}
-  price: 25
+  price: 35
   objectType: 0
   baseHealth: 15
   baseArmor: 2
@@ -24,7 +24,7 @@ MonoBehaviour:
   baseDamage: 0
   baseCritDamage: 0
   baseCriticalChance: 0
-  baseSpeed: -1
+  baseSpeed: 0
   baseDodgeChance: 0
   baseHarvesting: 0
   baseCurse: 0

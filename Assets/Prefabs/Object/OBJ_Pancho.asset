@@ -16,15 +16,15 @@ MonoBehaviour:
   displayName: Pancho
   description: 
   icon: {fileID: -2043600030600106530, guid: 7b38289d101773543b9c7485d8e87647, type: 3}
-  price: 18
+  price: 70
   objectType: 0
-  baseHealth: 0
-  baseArmor: -1
+  baseHealth: -15
+  baseArmor: 0
   baseHealthRegeneration: 0
-  baseDamage: 3
+  baseDamage: 2
   baseCritDamage: 0
   baseCriticalChance: 0
-  baseSpeed: 1
+  baseSpeed: 0
   baseDodgeChance: 0
   baseHarvesting: 0
   baseCurse: 0

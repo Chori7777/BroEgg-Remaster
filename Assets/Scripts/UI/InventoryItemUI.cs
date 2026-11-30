@@ -6,6 +6,7 @@ public class InventoryItemUI : MonoBehaviour
 {
     [SerializeField] private Image icon;
     [SerializeField] private TMP_Text nameLabel;
+    [SerializeField] private TMP_Text rarityLabel;
 
     public void Setup(ObjectShopData item)
     {
@@ -15,5 +16,10 @@ public class InventoryItemUI : MonoBehaviour
             icon.enabled = item.icon != null;
         }
         if (nameLabel != null) nameLabel.text = item.displayName;
+        if (rarityLabel != null)
+        {
+            rarityLabel.text = item.Rarity.ToString();
+        }
     }
+
 }

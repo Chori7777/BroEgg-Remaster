@@ -16,15 +16,15 @@ MonoBehaviour:
   displayName: PaBellion
   description: 
   icon: {fileID: 5408683728928281880, guid: 858c3952169c9a847a398a5518ced4e5, type: 3}
-  price: 22
+  price: 65
   objectType: 0
-  baseHealth: -10
+  baseHealth: -20
   baseArmor: 0
   baseHealthRegeneration: 0
   baseDamage: 0
   baseCritDamage: 0
-  baseCriticalChance: 8
-  baseSpeed: 2
+  baseCriticalChance: 4
+  baseSpeed: 1
   baseDodgeChance: 0
   baseHarvesting: 0
   baseCurse: 0

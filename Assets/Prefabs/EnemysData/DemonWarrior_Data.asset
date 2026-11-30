@@ -16,10 +16,10 @@ MonoBehaviour:
   baseArmor: 20
   baseDamage: 15
   baseSpeed: 10
-  goldDrop: 300
+  goldDrop: 200
   isBoss: 0
   healthScaling: 5
   armorScaling: 5
   damageScaling: 5
   speedScaling: 5
-  goldDropScaling: 5
+  goldDropScaling: 0

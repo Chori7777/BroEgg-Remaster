@@ -16,10 +16,10 @@ MonoBehaviour:
   displayName: "13"
   description: 
   icon: {fileID: 0}
-  price: 95
+  price: 65
   objectType: 3
   baseHealth: 20
-  baseArmor: -2
+  baseArmor: 0
   baseHealthRegeneration: 0
   baseDamage: 0
   baseCritDamage: 8

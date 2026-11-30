@@ -22,4 +22,4 @@ MonoBehaviour:
   armorScaling: 3
   damageScaling: 3
   speedScaling: 3
-  goldDropScaling: 3
+  goldDropScaling: 0

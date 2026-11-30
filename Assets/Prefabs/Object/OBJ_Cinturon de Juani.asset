@@ -16,16 +16,16 @@ MonoBehaviour:
   displayName: Cinturon de Alturista
   description: 
   icon: {fileID: -3092852093837215433, guid: ff101bf996fce2f49adcd4474e85f587, type: 3}
-  price: 75
+  price: 100
   objectType: 2
   baseHealth: 35
   baseArmor: 0
-  baseHealthRegeneration: 0
-  baseDamage: 3
-  baseCritDamage: -8
+  baseHealthRegeneration: -1
+  baseDamage: 1
+  baseCritDamage: 0
   baseCriticalChance: 0
   baseSpeed: 0
-  baseDodgeChance: 12
+  baseDodgeChance: 5
   baseHarvesting: 0
   baseCurse: 0
   sellPriceRatio: 0.5

@@ -160,7 +160,7 @@ public class WeaponController : MonoBehaviour, IWeapon
         float turns = Mathf.Max(1f, Mathf.Round(duration * degreesPerSecond / 360f));
 
         float direction = (transform.parent != null && transform.parent.lossyScale.y < 0f) ? -1f : 1f;
-        AudioManager.Instance.PlaySFX(weaponData.reloadSound);
+        if(AudioManager.Instance != null) AudioManager.Instance.PlaySFX(weaponData.reloadSound);
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;

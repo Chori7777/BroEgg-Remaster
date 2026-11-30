@@ -35,10 +35,9 @@ public static class SaveSystem
 
     public static void Save(GameSaveData data)
     {
-        // El parámetro 'true' formatea el JSON con saltos de línea para que sea fácil de leer
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(SavePath, json);
-        Debug.Log($"Partida guardada en: {SavePath}");
+        Debug.Log("Partida guardada en: {SavePath}");
     }
 
     public static GameSaveData Load()

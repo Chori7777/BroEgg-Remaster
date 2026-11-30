@@ -240,7 +240,6 @@ public class PlayerStats : MonoBehaviour
         harvesting = data.harvesting;
         curse = data.curse;
 
-        // Reseteamos los bonos rastreados antes de re-equipar los objetos del inventario
         appliedMaxHealthBonus = 0;
         appliedArmorBonus = 0;
         appliedDamageBonus = 0;
@@ -253,5 +252,36 @@ public class PlayerStats : MonoBehaviour
         appliedCurseBonus = 0;
 
         OnStatsChanged?.Invoke();
+    }
+
+    // Llamar DESPUÉS de cargar los objetos en objectInventory para marcar sus bonos como ya aplicados
+    public void SyncObjectBonusesWithoutAdding()
+    {
+        if (objectInventory == null) return;
+
+        appliedMaxHealthBonus = 0;
+        appliedArmorBonus = 0;
+        appliedDamageBonus = 0;
+        appliedSpeedBonus = 0;
+        appliedHealthRegenBonus = 0;
+        appliedCritDamageBonus = 0;
+        appliedCritChanceBonus = 0;
+        appliedDodgeBonus = 0;
+        appliedHarvestingBonus = 0;
+        appliedCurseBonus = 0;
+
+        foreach (ObjectShopData item in objectInventory.GetObjects())
+        {
+            appliedMaxHealthBonus += item.BonusMaxHealth;
+            appliedArmorBonus += item.BonusArmor;
+            appliedDamageBonus += item.BonusDamage;
+            appliedSpeedBonus += item.BonusSpeed;
+            appliedHealthRegenBonus += item.BonusHealthRegeneration;
+            appliedCritDamageBonus += item.BonusCritDamage;
+            appliedCritChanceBonus += item.BonusCriticalChance;
+            appliedDodgeBonus += item.BonusDodgeChance;
+            appliedHarvestingBonus += item.BonusHarvesting;
+            appliedCurseBonus += item.BonusCurse;
+        }
     }
 }

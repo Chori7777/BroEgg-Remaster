@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using ED262C;
 using UnityEngine.UI;
 
-[DefaultExecutionOrder(-100)]
+//[DefaultExecutionOrder(-100)]
 public class LevelManager : MonoBehaviour
 {
 

@@ -38598,8 +38598,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRegistrar
   playerStats: {fileID: 50457971}
+  playerGold: {fileID: 1341896372}
   weaponInventory: {fileID: 963326366}
   objectInventory: {fileID: 1648962783}
+  factoryWeapon: {fileID: 244165716}
+  weaponHolder: {fileID: 2050471493}
 --- !u!1 &1651263867
 GameObject:
   m_ObjectHideFlags: 0

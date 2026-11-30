@@ -10,6 +10,8 @@ public class UIManager : MonoBehaviour
     // La Pila (Stack) obligatoria para el profesor
     private SimpleArrayStack<PanelUI> historyStack = new SimpleArrayStack<PanelUI>();
 
+    private bool pausePanelOpen;
+
     private void Awake()
     {
         // Al volver a Main Menu, sus botones apuntan al UIManager de esa escena.
@@ -35,7 +37,6 @@ public class UIManager : MonoBehaviour
         else if (SceneManager.GetActiveScene().name == "Game")
         {
             OpenPanelByID("Pause");
-            Time.timeScale = 0f;
         }
     }
     public void OpenPanelByID(string id) //el id hay que escribirlo en cada panel que tenga el script PanelUI
@@ -72,6 +73,14 @@ public class UIManager : MonoBehaviour
     {
         if (newPanel == null) return;
 
+        if (newPanel.panelID == "Pause" && !pausePanelOpen)
+        {
+            pausePanelOpen = true;
+            Time.timeScale = 0f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
         // Desactivamos el panel que estaba arriba actualmente sin sacarlo de la pila
         if (historyStack.Count > 0)
         {
@@ -105,6 +114,7 @@ public class UIManager : MonoBehaviour
         if (topPanel != null)
         {
             topPanel.ClosePanel();
+            if (topPanel.panelID == "Pause") ResumeFromPausePanel();
         }
 
         //Si todavía queda algún panel en la Pila, lo volvemos a mostrar
@@ -138,6 +148,17 @@ public class UIManager : MonoBehaviour
             PanelUI topPanel = historyStack.Pop();
             if (topPanel != null) topPanel.ClosePanel();
         }
+        ResumeFromPausePanel();
+    }
+
+    private void ResumeFromPausePanel()
+    {
+        if (!pausePanelOpen) return;
+
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = false;
+        pausePanelOpen = false;
     }
 
     public void CloseGame() => Application.Quit();

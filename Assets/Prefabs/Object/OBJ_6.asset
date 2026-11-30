@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_6
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 6
-  displayName: 6
-  description: Corona de espinas
+  displayName: Corona de espinas
+  description: 
   icon: {fileID: -3426830966063352333, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 45
   objectType: 2

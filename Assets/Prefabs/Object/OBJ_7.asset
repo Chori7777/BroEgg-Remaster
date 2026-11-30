@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_7
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 7
-  displayName: 7
-  description: Colgante
+  displayName: Colgante
+  description: 
   icon: {fileID: 1680502584791940075, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 65
   objectType: 3

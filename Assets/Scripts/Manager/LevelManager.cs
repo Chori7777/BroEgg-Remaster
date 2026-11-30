@@ -182,7 +182,7 @@ public class LevelManager : MonoBehaviour
             waveQueue.Enqueue(waveList[i]);
         currentRound = round - 1;
 
-        PlayLastMusicUpTo(round - 1); // m�sica correcta al reintentar
+        PlayLastMusicUpTo(round - 1); // musica correcta al reintentar
         levelStateMachine.ChangeState(levelStateMachine.Gameplay);
     }
 
@@ -204,7 +204,7 @@ public class LevelManager : MonoBehaviour
     {
         if (waveQueue.Count == 0)
         {
-            // No hay m�s oleadas en la cola: Victoria
+            // No hay mas oleadas en la cola: Victoria
             levelStateMachine.ChangeState(levelStateMachine.Victory);
         }
         else

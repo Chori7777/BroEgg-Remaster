@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_5
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 5
-  displayName: 5
-  description: Botas de esquive
+  displayName: Botas de esquive
+  description: 
   icon: {fileID: 8072443497163965611, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 45
   objectType: 3

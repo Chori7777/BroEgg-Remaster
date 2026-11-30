@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_14
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 14
-  displayName: 14
-  description: Peto resistente
+  displayName: Peto resistente
+  description: 
   icon: {fileID: 1261118519453390398, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 115
   objectType: 3

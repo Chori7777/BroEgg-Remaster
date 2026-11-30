@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_10
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 10
-  displayName: 10
-  description: 'Reloj '
+  displayName: Reloj
+  description: ' '
   icon: {fileID: -3510689134209944950, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 70
   objectType: 3

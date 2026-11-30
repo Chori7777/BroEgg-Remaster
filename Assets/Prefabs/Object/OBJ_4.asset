@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_4
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 4
-  displayName: 4
-  description: Escudo Magico
+  displayName: Escudo Magico
+  description: 
   icon: {fileID: 5787991017638693627, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 50
   objectType: 3

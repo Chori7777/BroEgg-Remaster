@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_9
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 9
-  displayName: 9
-  description: Regeneracion radiante
+  displayName: Regeneracion radiante
+  description: 
   icon: {fileID: -390487869164143143, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 55
   objectType: 3

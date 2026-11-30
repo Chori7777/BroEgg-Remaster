@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_8
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 8
-  displayName: 8
-  description: gema radiante
+  displayName: Gema radiante
+  description: 
   icon: {fileID: -3904152068199443937, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 65
   objectType: 2

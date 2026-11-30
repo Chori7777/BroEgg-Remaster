@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_13
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 13
-  displayName: 13
-  description: Diamante
+  displayName: Diamante
+  description: 
   icon: {fileID: 1471906711809561101, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 65
   objectType: 3

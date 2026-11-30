@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_11
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 11
-  displayName: 11
-  description: Gorro magico
+  displayName: Gorro magico
+  description: 
   icon: {fileID: -2405603310995832001, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 75
   objectType: 3

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: OBJ_12
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
   id: 12
-  displayName: 12
-  description: Casco resistente
+  displayName: Casco resistente
+  description: 
   icon: {fileID: 549710987839188672, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 90
   objectType: 3

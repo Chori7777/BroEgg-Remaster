@@ -170,7 +170,7 @@ MonoBehaviour:
   id: Eggnacio
   stats: {fileID: 4801946307141213019}
   displayName: Eggnacio
-  visual: {fileID: 0}
+  visual: {fileID: 6267540593580676570}
   darkPointOffset: {x: 6, y: 5}
   hideSpeed: {x: 15, y: 20}
   hideDuration: {x: 3, y: 0.25}

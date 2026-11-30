@@ -16,8 +16,8 @@ MonoBehaviour:
   shootingType: 1
   reloadSound: 8
   idWeapon: Minigun
-  baseDamage: 6
-  magazineSize: 80
+  baseDamage: 30
+  magazineSize: 180
   fireRate: 0.14
   reloadTime: 5
   weaponSprite: {fileID: -7672087129735864097, guid: 32bff1cb1917ccc42b20333da8ba2b46, type: 3}

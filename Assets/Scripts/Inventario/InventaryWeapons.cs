@@ -14,7 +14,6 @@ public class InventaryWeapons : MonoBehaviour
 
     [Header("Giro de recarga")]
     [Tooltip("Vueltas completas que da el arma mientras recarga")]
-    [SerializeField] private float spinsPerReload = 2f;
 
     public int WeaponCount => weapons.Count;
     public int SelectedIndex => ItemActual;

@@ -4,6 +4,7 @@ using UnityEngine;
 public class Boss : Enemy
 {
     public static event Action<Boss> OnBossSpawned;
+    public static event Action<Boss> OnBossKilled;
     public event Action<int, int> OnHealthChanged; // actual, maxima
     public string displayName = "Jefe";
 
@@ -28,6 +29,7 @@ public class Boss : Enemy
     {
         if (dead) return;
         dead = true;
+        if (IsRealBoss) OnBossKilled?.Invoke(this);
         base.Die();
         if (IsRealBoss) LevelManager.Instance.OnBossDefeated();
     }

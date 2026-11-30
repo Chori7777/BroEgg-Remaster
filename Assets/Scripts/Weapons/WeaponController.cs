@@ -26,6 +26,24 @@ public class WeaponController : MonoBehaviour, IWeapon
     [Tooltip("Velocidad del giro en grados por segundo para que todas las armas giren lo mismo")]
     [SerializeField] private float degreesPerSecond = 720f;
 
+    [Header("Firepoint")]
+    [Tooltip("Punto desde donde salen las balas. Si queda vacio se busca un hijo llamado FirePoint y si no existe se usa la raiz del arma")]
+    [SerializeField] private Transform firePoint;
+
+    // Devuelve el firepoint: el asignado, o el hijo "FirePoint", o la raiz del arma
+    private Transform FirePoint
+    {
+        get
+        {
+            if (firePoint == null)
+            {
+                Transform child = transform.Find("FirePoint");
+                firePoint = child != null ? child : transform;
+            }
+            return firePoint;
+        }
+    }
+
     private const float PassiveMultiplier = 0.5f; //las armas pasivas usan la mitad de todo
 
     public ShootingType GetShootingType()
@@ -95,7 +113,7 @@ public class WeaponController : MonoBehaviour, IWeapon
         currentAmmo--;
         if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(SoundID.Shoot);
         int damage = DamageCalculator.CalculateDamage(stats, weaponData.BaseDamage);
-        behavior.Shoot(transform, damage, playerCollider, bulletPool);
+        behavior.Shoot(FirePoint, damage, playerCollider, bulletPool);
         if (feedback != null) feedback.OnShoot();
 
         //EVENTO PARA ACTUALIZAR EL HUD DE LAS BALAS
@@ -125,9 +143,9 @@ public class WeaponController : MonoBehaviour, IWeapon
         nextFireTime = Time.time + weaponData.FireRate / PassiveMultiplier;
         currentAmmo--;
 
-        //daño a la mitad (minimo 1)
+        //daï¿½o a la mitad (minimo 1)
         int damage = Mathf.Max(1, Mathf.RoundToInt(DamageCalculator.CalculateDamage(stats, weaponData.BaseDamage) * PassiveMultiplier));
-        behavior.ShootAtTarget(transform, targetPosition, targetVelocity, damage, playerCollider, bulletPool);
+        behavior.ShootAtTarget(FirePoint, targetPosition, targetVelocity, damage, playerCollider, bulletPool);
     }
 
     // Recarga del arma de la mano (la llaman shoot() sin balas y PlayerWeaponManager con la tecla R)

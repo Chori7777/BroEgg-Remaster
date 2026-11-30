@@ -13,15 +13,14 @@ public class AfterImageSpawner : MonoBehaviour
             sources = GetComponentsInChildren<SpriteRenderer>();
     }
 
-    // Una copia de cada sprite, desplazamiento respecto a la posición actual del personaje papu
+    // Una copia de cada sprite, desplazamiento respecto a la posiciï¿½n actual del personaje papu
     public void Spawn(Vector3 offset = default)
     {
         for (int i = 0; i < sources.Length; i++)
         {
-            // Crea un GameObject vacío, le adjunta el componente AfterImage y lo inicializa
-            // creamos un script de AfterImage para cada sprite que queremos que tenga estela, y lo inicializamos con el sprite correspondiente, para no juntar mucho codigo
+            // Pide la after image al pool global: no se instancia ni se destruye todo el rato
             if (sources[i] == null || !sources[i].enabled || sources[i].sprite == null) continue;
-            new GameObject("AfterImage").AddComponent<AfterImage>().Init(sources[i], offset, tint, lifetime);
+            AfterImagePool.Instance.Spawn(sources[i], offset, tint, lifetime);
         }
     }
 
@@ -32,7 +31,7 @@ public class AfterImageSpawner : MonoBehaviour
         for (int i = 0; i < trailCount; i++)
         {
             float progress = i / (float)trailCount;
-            // Calcula el porcentaje de avance (0 = origen, acercándose a 1 = destino)
+            // Calcula el porcentaje de avance (0 = origen, acercï¿½ndose a 1 = destino)
             Vector3 relativeOffset = Vector3.Lerp(startPosition, endPosition, progress) - endPosition;
             Spawn(relativeOffset);
         }

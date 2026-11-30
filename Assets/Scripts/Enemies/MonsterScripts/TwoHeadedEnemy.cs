@@ -28,7 +28,7 @@ public class TwoHeadedEnemy : Enemy
     IEnemyBehavior chase;
     IEnemyBehavior current;
 
-    public void SetPool(EnemyBulletPool pool)
+    public override void SetPool(EnemyBulletPool pool)
     {
         this.pool = pool;
     }

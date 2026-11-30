@@ -30,7 +30,11 @@ public class GameplayState : IState
 
     public void UpdateState()
     {
-        levelManager.TimeRemaining -= Time.deltaTime;
+        // Nunca baja de 0: durante la pelea de jefe el reloj se queda clavado en 0
+        levelManager.TimeRemaining = Mathf.Max(0f, levelManager.TimeRemaining - Time.deltaTime);
+
+        // El jefe acaba de morir: esperamos a que termine el cartel antes de cerrar la oleada
+        if (levelManager.BossDeathDelayActive) return;
 
         // La oleada no cierra mientras el jefe siga vivo
         if (levelManager.TimeRemaining <= 0 && !levelManager.BossAlive)

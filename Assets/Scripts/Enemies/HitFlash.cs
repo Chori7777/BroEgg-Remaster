@@ -4,25 +4,25 @@ using UnityEngine;
 public class HitFlash : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer sprite;
-    [SerializeField] private Color flashColor = Color.red;
-    [SerializeField] private float duration = 0.12f;
+    [SerializeField] protected Color flashColor = Color.red;
+    [SerializeField] protected float duration = 0.12f;
 
     private Color original;
     private Coroutine routine;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         if (sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
         original = sprite.color;
     }
 
-    public void Flash()
+    public virtual void Flash()
     {
         if (routine != null) StopCoroutine(routine);
         routine = StartCoroutine(FlashRoutine());
     }
 
-    private IEnumerator FlashRoutine()
+    protected virtual IEnumerator FlashRoutine()
     {
         sprite.color = flashColor;
         yield return new WaitForSeconds(duration);

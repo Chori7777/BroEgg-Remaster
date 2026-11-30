@@ -36,6 +36,8 @@ public class CheckpointManager : MonoBehaviour // Guarda una variable last que s
     {
         if (lastCheckpoint == null) return false; // Proteccion
 
+        EncounterCleaner.ClearAll(); // Borra after images, proyectiles del jefe, clones y senuelos
+
         foreach (Enemy e in FindObjectsByType<Enemy>(FindObjectsSortMode.None))  // Borra todos los objetos que tengan el script Enemy y los devueve como lista
                                                                                  // Uso el sortMode porque no me improta el orden solo es mas rapido porque unity no tiene que ordenarlos
             Destroy(e.gameObject); // Destruyo el GO del enemy 

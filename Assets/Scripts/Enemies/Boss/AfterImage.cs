@@ -2,51 +2,58 @@ using UnityEngine;
 
 public class AfterImage : MonoBehaviour
 {
+    [HideInInspector] public AfterImagePool pool;
+
     SpriteRenderer ghostRenderer;
     Color startColor;
     float fadeDuration, timer;
 
+    void Awake()
+    {
+        ghostRenderer = GetComponent<SpriteRenderer>();
+        if (ghostRenderer == null) ghostRenderer = gameObject.AddComponent<SpriteRenderer>();
+    }
+
     public void Init(SpriteRenderer source, Vector3 offset, Color tint, float lifetime)
     {
-        // Crea dinámicamente un SpriteRenderer y copia el aspecto exacto del origen
+        if (ghostRenderer == null) Awake();
 
-        ghostRenderer = gameObject.AddComponent<SpriteRenderer>();
+        // Copia el aspecto exacto del origen (sprite, flip y material)
         ghostRenderer.sprite = source.sprite;
         ghostRenderer.flipX = source.flipX;
         ghostRenderer.flipY = source.flipY;
         ghostRenderer.sharedMaterial = source.sharedMaterial;
 
-        // Mantiene la misma capa de ordenamiento pero un nivel por detrás para no tapar al personaje
-
+        // Misma capa de ordenamiento pero un nivel por detras para no tapar al personaje
         ghostRenderer.sortingLayerID = source.sortingLayerID;
         ghostRenderer.sortingOrder = source.sortingOrder - 1;
+        ghostRenderer.color = tint;
 
-        // Iguala posición (más el offset), rotación y escala global (lossyScale) del original
-
+        // Iguala posicion (mas el offset), rotacion y escala global del original
         transform.SetPositionAndRotation(source.transform.position + offset, source.transform.rotation);
         transform.localScale = source.transform.lossyScale;
-       
-        // Inicializa los valores de color y tiempo de vida
 
         startColor = tint;
         fadeDuration = lifetime;
-        ghostRenderer.color = tint;
+        timer = 0f;
     }
 
     void Update()
     {
+        if (fadeDuration <= 0f) return;
 
-        // Acumula el tiempo transcurrido en cada frame
         timer += Time.deltaTime;
-        Color currentColor = startColor;
 
-        // Reduce linealmente el canal alfa (opacidad) desde su valor inicial hasta 0
+        // Baja linealmente el alfa desde su valor inicial hasta 0
+        Color current = startColor;
+        current.a = startColor.a * (1f - timer / fadeDuration);
+        ghostRenderer.color = current;
 
-        currentColor.a = startColor.a * (1f - timer / fadeDuration);
-        ghostRenderer.color = currentColor;
-
-        // Destruye el objeto una vez cumplido su tiempo de vida
-
-        if (timer >= fadeDuration) Destroy(gameObject);
+        // Al terminar su vida vuelve al pool en vez de destruirse
+        if (timer >= fadeDuration)
+        {
+            if (pool != null) pool.Recycle(this);
+            else Destroy(gameObject);
+        }
     }
 }

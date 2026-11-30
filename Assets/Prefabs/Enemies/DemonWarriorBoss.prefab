@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 3931307910359394776}
   - component: {fileID: 1499524696363231158}
   - component: {fileID: 2061029164967377726}
+  - component: {fileID: -3164954292592702793}
   m_Layer: 0
   m_Name: DemonWarriorBoss
   m_TagString: Untagged
@@ -176,16 +177,8 @@ MonoBehaviour:
   orbDamageMultiplier: 0.5
   cloneDuration: 6
   cloneSpawnDistance: 3.5
-  cloneAlpha: 0.5
   cloneWindup: {x: 0.6, y: 0.35}
   cloneRecovery: {x: 0.4, y: 0.25}
-  cloneColor: {r: 0.4, g: 0.9, b: 1, a: 1}
-  cloneOutlineColor: {r: 0.1, g: 0.7, b: 1, a: 1}
-  cloneOutlineScale: 1.15
-  clonePulseSpeed: 6
-  clonePulseAmplitude: 0.15
-  cloneGlitchInterval: 0.08
-  cloneGlitchAmount: 0.06
   enrageThreshold: 0.5
 --- !u!50 &8923971813962212559
 Rigidbody2D:
@@ -299,6 +292,26 @@ MonoBehaviour:
   - {fileID: 3194183043853344553}
   tint: {r: 1, g: 0.3, b: 0.3, a: 0.6}
   lifetime: 0.35
+--- !u!114 &-3164954292592702793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044792924945722035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 777de6c480c8c3449ab5da48a0258877, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MultiHitFlash
+  sprite: {fileID: 6855573452180066398}
+  flashColor: {r: 1, g: 0, b: 0, a: 1}
+  duration: 0.12
+  sprites:
+  - {fileID: 5821045619864919842}
+  - {fileID: 6855573452180066398}
+  - {fileID: 3194183043853344553}
+  includeInactive: 1
 --- !u!1 &3866009845249583823
 GameObject:
   m_ObjectHideFlags: 0

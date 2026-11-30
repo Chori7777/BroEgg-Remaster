@@ -15,7 +15,7 @@ public class PassiveWeaponFire : MonoBehaviour
 
     // cono de disparo
     [Header("Cono de disparo")]
-    [Tooltip("Angulo TOTAL del cono. Cada arma solo dispara a enemigos dentro de este cono, mirando hacia afuera del jugador")]
+    [Tooltip("Angulo TOTAL del cono. Cada arma solo dispara a enemigos dentro de este cono, mirando hacia afuera del jugador. Nunca sera menor a 360 / cantidad de pasivas, para que entre todas cubran los 360 grados")]
     [SerializeField, Range(10f, 360f)] private float coneAngle = 90f;
 
     [Header("Flotacion")]
@@ -88,7 +88,10 @@ public class PassiveWeaponFire : MonoBehaviour
             slot++;
 
             // 2) buscamos el enemigo mas cercano a esta arma, SOLO dentro de su cono
-            Enemy target = GetClosestEnemy(slotPosition, outward);
+            // el cono de cada arma nunca baja de 360/pasivas: entre todas cubren los 360 grados
+            // y el jefe (que merodea a los costados) no queda en un punto ciego
+            float cone = Mathf.Max(coneAngle, 360f / Mathf.Max(1, passiveCount));
+            Enemy target = GetClosestEnemy(slotPosition, outward, cone);
 
             if (target == null)
             {
@@ -119,7 +122,7 @@ public class PassiveWeaponFire : MonoBehaviour
         enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
     }
 
-    // Reparte las armas en un circulo alrededor del jugador, con un pequeño movimiento de arriba hacia abajo
+    // Reparte las armas en un circulo alrededor del jugador, con un pequeï¿½o movimiento de arriba hacia abajo
     // ademas devuelve outward, la direccion "hacia afuera" de ese lugar del circulo (es el centro de su cono)
     private Vector2 GetOrbitPosition(int slot, int passiveCount, out Vector2 outward)
     {
@@ -131,12 +134,12 @@ public class PassiveWeaponFire : MonoBehaviour
         return (Vector2)transform.position + offset + Vector2.up * bob;
     }
 
-    private Enemy GetClosestEnemy(Vector2 origin, Vector2 forward)
+    private Enemy GetClosestEnemy(Vector2 origin, Vector2 forward, float cone)
     {
         Enemy closest = null;
         float closestDistance = float.MaxValue;
         float maxDistance = detectionRange * detectionRange;
-        float halfCone = coneAngle * 0.5f;
+        float halfCone = cone * 0.5f;
 
         for (int i = 0; i < enemies.Length; i++)
         {

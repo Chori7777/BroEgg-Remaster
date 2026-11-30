@@ -19,7 +19,7 @@ MonoBehaviour:
   baseCritDamage: 0
   baseMagicDamage: 0
   baseCriticalChance: 0
-  baseSpeed: 4
+  baseSpeed: 8
   baseDodgeChance: 0
   baseHarvesting: 0
   baseCurse: 0

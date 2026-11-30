@@ -32,7 +32,7 @@ public class PathfindingManager : MonoBehaviour
     private int blocksWide;
     private int blocksHigh;
     private GraphNode<Vector2Int>[] nodes;
-    private readonly IGraph<GraphNode<Vector2Int>> graph = new ListGraph<GraphNode<Vector2Int>>(); // acuerdense que el grafo es el mapeado de nodos conectados entre si y poderados
+    private IGraph<GraphNode<Vector2Int>> graph = new ListGraph<GraphNode<Vector2Int>>(); // acuerdense que el grafo es el mapeado de nodos conectados entre si y poderados
     private ISimpleDictionary<GraphNode<Vector2Int>, Edge<GraphNode<Vector2Int>>> table;
     private IPathFindingSolver<Vector2Int> AStarSolver; //esto es lo que va a operar sobre el grafo: A* busca el mejor camino entre dos nodos
     private IPathFindingSolver<Vector2Int> DijkstraSolver;
@@ -289,5 +289,25 @@ public class PathfindingManager : MonoBehaviour
         if (nodes == null) return false;
         Vector2Int block = WorldToBlock(worldPosition);
         return GetNode(block.x, block.y) != null;
+    }
+
+    // Borra el piso (PapuMap) para que quede la arena pelada. Lo usa el jefe al aparecer.
+    public void ClearFloorTiles()
+    {
+        if (floorTilemap == null) return;
+        floorTilemap.ClearAllTiles();
+    }
+
+    // Rearma el grafo desde cero. Se usa cuando los tiles cambian en runtime (ej: el jefe limpia la arena).
+    public void RebuildGraph()
+    {
+        if (floorTilemap == null || obstacleTilemap == null) return;
+
+        graph = new ListGraph<GraphNode<Vector2Int>>();
+        table = null;
+        playerNode = null;
+
+        ReadTilemaps();
+        BuildGraph();
     }
 }

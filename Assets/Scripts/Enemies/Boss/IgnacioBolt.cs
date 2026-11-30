@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Proyectil recto del jefe (se usa en la cruz giratoria).
 public class IgnacioBolt : MonoBehaviour
 {
     [SerializeField] private float speed = 7f;
@@ -31,7 +30,7 @@ public class IgnacioBolt : MonoBehaviour
     void Update()
     {
         timer -= Time.deltaTime;
-        if (timer <= 0f) Destroy(gameObject);
+        if (timer <= 0f) IgnacioProjectilePool.Instance.Recycle(this);
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -40,11 +39,11 @@ public class IgnacioBolt : MonoBehaviour
         {
             IDamageable damageable = collision.GetComponent<IDamageable>();
             if (damageable != null) damageable.TakeDamage(damage);
-            Destroy(gameObject);
+            IgnacioProjectilePool.Instance.Recycle(this);
         }
         else if (!collision.isTrigger && collision.GetComponentInParent<Enemy>() == null)
         {
-            Destroy(gameObject);
+            IgnacioProjectilePool.Instance.Recycle(this);
         }
     }
 }

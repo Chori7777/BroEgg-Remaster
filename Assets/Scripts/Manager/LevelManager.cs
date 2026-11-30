@@ -4,20 +4,17 @@ using System.Collections.Generic;
 using ED262C;
 using UnityEngine.UI;
 
-//[DefaultExecutionOrder(-100)]
 public class LevelManager : MonoBehaviour
 {
 
-    //  SINGLETON 
     private static LevelManager instance;
     public static LevelManager Instance => instance;
 
-    // DATOS EDITABLES EN EL INSPECTOR 
     public List<WaveData> waveList = new List<WaveData>();
 
-    [Header("M�sica")]
-    public bool changeMusic;   // �esta wave cambia la m�sica?
-    public SoundID music;      // cu�l suena
+    [Header("Música")]
+    public bool changeMusic;
+    public SoundID music;
 
 
     [Header("UI de Victoria")]
@@ -25,7 +22,6 @@ public class LevelManager : MonoBehaviour
     public GameObject VictoryPanel => victoryPanel;
 
 
-    //  COLA
     private ISimpleQueue<WaveData> waveQueue = new SimpleArrayQueue<WaveData>();
 
     private WaveData currentWave;
@@ -65,7 +61,6 @@ public class LevelManager : MonoBehaviour
         set
         {
             bossAlive = value;
-            Debug.Log("[BossAlive] = " + value + "\n" + System.Environment.StackTrace);
         }
     }
 
@@ -77,9 +72,8 @@ public class LevelManager : MonoBehaviour
 
     public void OnBossDefeated()
     {
-        EncounterCleaner.ClearAll(); // Limpia los proyectiles, clones y after images que quedaron del jefe
+        EncounterCleaner.ClearAll();
         BossAlive = false;
-        // No cerramos la oleada al toque: dejamos que salga el cartel de muerte
         bossDeathDelayActive = true;
         StartCoroutine(FinishBossDeathDelay());
     }
@@ -88,10 +82,8 @@ public class LevelManager : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(bossDeathDelay);
         bossDeathDelayActive = false;
-        TimeRemaining = 0f; // ahora si la oleada puede terminar
+        TimeRemaining = 0f;
     }
-
-    // EnemySpawnerManager
 
     private void Awake()
     {
@@ -109,9 +101,7 @@ public class LevelManager : MonoBehaviour
     void Start()
     {
         if (inventoryPanel != null) inventoryPanel.SetActive(false);
-        
 
-        // Cargamos todas las waves del Inspector a la cola, en orden
         for (int i = 0; i < waveList.Count; i++)
         {
             waveQueue.Enqueue(waveList[i]);
@@ -137,7 +127,6 @@ public class LevelManager : MonoBehaviour
             levelStateMachine.Resume();
         else
         {
-            // No superponer el inventario con la pausa existente de Escape.
             if (Time.timeScale == 0f && levelStateMachine.CurrentState != levelStateMachine.Shop) return;
             levelStateMachine.Pause();
         }
@@ -160,7 +149,6 @@ public class LevelManager : MonoBehaviour
     {
         if (AudioManager.Instance == null) return;
 
-        // Busca hacia atr�s la �ltima wave que tenga m�sica definida
         for (int i = Mathf.Min(waveIndex, waveList.Count - 1); i >= 0; i--)
         {
             if (waveList[i].music != SoundID.None)
@@ -172,7 +160,6 @@ public class LevelManager : MonoBehaviour
     }
     public bool HasMoreWaves()
     {
-        // Compara el round actual con el total de waves configuradas en el Inspector
         return currentRound < waveList.Count;
     }
     public void RestoreToRound(int round)
@@ -182,7 +169,7 @@ public class LevelManager : MonoBehaviour
             waveQueue.Enqueue(waveList[i]);
         currentRound = round - 1;
 
-        PlayLastMusicUpTo(round - 1); // musica correcta al reintentar
+        PlayLastMusicUpTo(round - 1);
         levelStateMachine.ChangeState(levelStateMachine.Gameplay);
     }
 
@@ -204,12 +191,10 @@ public class LevelManager : MonoBehaviour
     {
         if (waveQueue.Count == 0)
         {
-            // No hay mas oleadas en la cola: Victoria
             levelStateMachine.ChangeState(levelStateMachine.Victory);
         }
         else
         {
-            // Todav�a hay contenido: Avanzar a la tienda
             AdvanceToNextWave();
             shopPanel.gameObject.SetActive(true);
             levelStateMachine.ChangeState(levelStateMachine.Shop);

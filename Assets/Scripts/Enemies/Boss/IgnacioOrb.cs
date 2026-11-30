@@ -1,7 +1,5 @@
 using UnityEngine;
 
-// Orbe indestructible que el clon deja en el suelo.
-// Al activarse espera un momento, fija la posicion del jugador UNA sola vez y se dispara hacia ahi.
 public class IgnacioOrb : MonoBehaviour
 {
     [SerializeField] private float speed = 9f;
@@ -64,7 +62,7 @@ public class IgnacioOrb : MonoBehaviour
         }
 
         lifeTimer -= Time.deltaTime;
-        if (lifeTimer <= 0f) Destroy(gameObject);
+        if (lifeTimer <= 0f) IgnacioProjectilePool.Instance.Recycle(this);
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -74,6 +72,6 @@ public class IgnacioOrb : MonoBehaviour
 
         IDamageable damageable = collision.GetComponent<IDamageable>();
         if (damageable != null) damageable.TakeDamage(damage);
-        Destroy(gameObject);
+        IgnacioProjectilePool.Instance.Recycle(this);
     }
 }

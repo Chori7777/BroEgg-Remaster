@@ -1,7 +1,6 @@
 using ED262C;
 using UnityEngine;
 
-// Guarda donde estuvo el jugador para poder preguntar "donde estaba hace X segundos"
 public class PositionHistory
 {
     struct Sample { public float time; public Vector2 position; }
@@ -16,7 +15,6 @@ public class PositionHistory
         if (!hasDelayed) { delayed = position; hasDelayed = true; }
     }
 
-    // Saca de la cola las muestras mas viejas que el retraso; la ultima que sale es la posicion retrasada
     public Vector2 Get(float delay)
     {
         float limit = Time.time - delay;

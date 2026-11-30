@@ -1,7 +1,6 @@
 using ED262C;
 using UnityEngine;
 
-// Pool global de after images: reutiliza los objetos en vez de instanciar y destruir todo el rato.
 public class AfterImagePool : MonoBehaviour
 {
     private static AfterImagePool instance;
@@ -58,7 +57,6 @@ public class AfterImagePool : MonoBehaviour
         pool.Enqueue(image);
     }
 
-    // Devuelve al pool todas las after images activas (al perder la ronda o morir el jefe).
     public void ClearAll()
     {
         for (int i = transform.childCount - 1; i >= 0; i--)
@@ -68,7 +66,6 @@ public class AfterImagePool : MonoBehaviour
         }
     }
 
-    // Version estatica para llamar sin tener que crear uno si todavia no existe.
     public static void ClearAllInstances()
     {
         if (instance != null) instance.ClearAll();

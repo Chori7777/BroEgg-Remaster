@@ -5,11 +5,11 @@ using UnityEngine.Tilemaps;
 public class IgnacioDemonBoss : Boss
 {
     [Header("Referencias")]
-    public BossVisualFacade visual;          // facade con cuerpo, aura, after images y flash
+    public BossVisualFacade visual;
 
     [Header("Ocultarse en la oscuridad")]
-    public Vector2 darkPointOffset = new Vector2(4f, 0f);   // 2 puntos a los lados del jugador
-    public Vector2 hideSpeed = new Vector2(3f, 7f);         // x = tranquilo, y = furioso
+    public Vector2 darkPointOffset = new Vector2(4f, 0f);
+    public Vector2 hideSpeed = new Vector2(3f, 7f);
     public Vector2 hideDuration = new Vector2(1.6f, 0.6f);
     public float arrivalDistance = 0.4f;
 
@@ -56,16 +56,16 @@ public class IgnacioDemonBoss : Boss
     public float teleportMinDistance = 3.5f;
     public float teleportCooldown = 1.5f;
     public int teleportTrailImages = 6;
-    public float teleportWanderTime = 1.6f;     // cuanto merodea despues de tepearse
-    public float teleportWanderSpeed = 3f;      // que tan rapido se mueve alrededor del punto
-    public float teleportWanderRadius = 2.5f;   // radio alrededor de donde se tepeo
+    public float teleportWanderTime = 1.6f;
+    public float teleportWanderSpeed = 3f;
+    public float teleportWanderRadius = 2.5f;
 
     [Header("Limpiar arena")]
     public bool clearArenaOnSpawn = true;
-    public bool destroyFloorOnSpawn = true;     // borra tambien el piso (PapuMap), no solo los obstaculos
+    public bool destroyFloorOnSpawn = true;
 
     [Header("Introduccion")]
-    public float spawnIntroTime = 2.5f;         // segundos que espera quieto antes de arrancar el combate
+    public float spawnIntroTime = 2.5f;
 
     public int Phase { get; private set; } = 1;
     public bool IsHidden { get; private set; }
@@ -109,7 +109,6 @@ public class IgnacioDemonBoss : Boss
         base.Update();
         if (player == null) return;
 
-        // Introduccion: aparece el jefe y recien despues de unos segundos arranca la pelea
         if (introTimer > 0f)
         {
             introTimer -= Time.deltaTime;
@@ -181,7 +180,7 @@ public class IgnacioDemonBoss : Boss
 
     public override void TakeDamage(int damage)
     {
-        if (IsHidden) return;   // mientras esta oculto en la oscuridad no recibe dano
+        if (IsHidden) return;
         base.TakeDamage(damage);
     }
 
@@ -198,7 +197,6 @@ public class IgnacioDemonBoss : Boss
         if (visual != null) visual.Appear();
     }
 
-    // Devuelve el siguiente punto oscuro, alternando izquierda y derecha del jugador
     public Vector2 NextDarkPoint()
     {
         darkSide *= -1f;
@@ -215,7 +213,6 @@ public class IgnacioDemonBoss : Boss
     public void HardStop() => rb.linearVelocity = Vector2.zero;
     public void Brake() => rb.linearVelocity = Vector2.zero;
 
-    // Toma los limites visibles de la camara para barrer de izquierda a derecha
     public void GetSweepBounds(out float left, out float right, out float top)
     {
         Camera cam = Camera.main;
@@ -239,7 +236,7 @@ public class IgnacioDemonBoss : Boss
     public void SpawnFlame(Vector2 position)
     {
         if (flamePrefab == null) return;
-        IgnacioFlame flame = Object.Instantiate(flamePrefab, position, Quaternion.identity);
+        IgnacioFlame flame = IgnacioProjectilePool.Instance.Spawn(flamePrefab, position, Quaternion.identity);
 
         if (flameColumnHeight != 1f)
         {
@@ -275,8 +272,6 @@ public class IgnacioDemonBoss : Boss
         visual.SpawnAfterImage(offset);
     }
 
-    // --- Cruz giratoria + laser ---
-
     public void StartCrossCooldown() => crossCooldownTimer = Scaled(crossCooldown);
 
     public void SpawnCross(float baseAngle, int arms)
@@ -288,7 +283,7 @@ public class IgnacioDemonBoss : Boss
         {
             float a = (baseAngle + step * i) * Mathf.Deg2Rad;
             Vector2 dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-            IgnacioBolt bolt = Object.Instantiate(boltPrefab, transform.position, Quaternion.identity);
+            IgnacioBolt bolt = IgnacioProjectilePool.Instance.Spawn(boltPrefab, transform.position, Quaternion.identity);
             bolt.Launch(dir, AttackDamage);
         }
     }
@@ -296,7 +291,7 @@ public class IgnacioDemonBoss : Boss
     public IgnacioLaser SpawnLaserTelegraph(Vector2 direction)
     {
         if (laserPrefab == null) return null;
-        IgnacioLaser laser = Object.Instantiate(laserPrefab, transform.position, Quaternion.identity);
+        IgnacioLaser laser = IgnacioProjectilePool.Instance.Spawn(laserPrefab, transform.position, Quaternion.identity);
         laser.Telegraph(transform.position, direction);
         return laser;
     }
@@ -306,8 +301,6 @@ public class IgnacioDemonBoss : Boss
         if (laser == null) return;
         laser.Fire(transform.position, direction, AttackDamage, laserActiveTime);
     }
-
-    // --- Copias del jugador (senuelos) ---
 
     void SpawnDecoys()
     {
@@ -331,11 +324,9 @@ public class IgnacioDemonBoss : Boss
         decoys.Add(decoy);
     }
 
-    // --- Teletransporte cuando el jugador se le acerca demasiado ---
-
     void TryTeleportAway()
     {
-        if (IsHidden || player == null || teleportTimer > 0f) return;
+        if (IsHidden || player == null || teleportTimer > 0f || current is IgnacioCrossLaser) return;
         if (Vector2.Distance(transform.position, player.transform.position) > teleportMinDistance) return;
 
         teleportTimer = teleportCooldown;
@@ -352,13 +343,11 @@ public class IgnacioDemonBoss : Boss
 
         if (visual != null) visual.SpawnTrail(from, target, teleportTrailImages);
 
-        // Despues de tepearse no se queda plantado: merodea alrededor del punto
         teleportWanderCenter = target;
         teleportWanderTarget = PickWanderPoint();
         teleportWanderTimer = teleportWanderTime;
     }
 
-    // Se mueve alrededor del punto al que se tepeo para no quedar estatico
     void UpdateTeleportWander()
     {
         if (teleportWanderTimer <= 0f || IsHidden) return;
@@ -378,8 +367,6 @@ public class IgnacioDemonBoss : Boss
         return teleportWanderCenter + Random.insideUnitCircle * teleportWanderRadius;
     }
 
-    // --- Limpiar la arena (borra los tiles de obstaculos y los bordes del mapa) ---
-
     void ClearArena()
     {
         GameObject[] borders = GameObject.FindGameObjectsWithTag("BorderMap");
@@ -395,7 +382,6 @@ public class IgnacioDemonBoss : Boss
         PathfindingManager pm = PathfindingManager.Instance;
         if (pm == null) return;
 
-        // Ademas de los obstaculos, se lleva puesto el piso (PapuMap)
         if (destroyFloorOnSpawn) pm.ClearFloorTiles();
 
         pm.RebuildGraph();

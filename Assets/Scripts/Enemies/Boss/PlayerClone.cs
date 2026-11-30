@@ -1,9 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.WSA;
 
-// Copia visual del jugador con IA: dashea hacia el jugador dejando orbes.
-// Al morir (o al acabarse su tiempo) suelta todos los orbes, que se dirigen al jugador.
 public class PlayerClone : MonoBehaviour, IDamageable
 {
     [Header("Vida")]
@@ -76,7 +73,6 @@ public class PlayerClone : MonoBehaviour, IDamageable
         dashCooldown = Random.Range(dashPause.x, dashPause.y);
     }
 
-    // Copia que solo molesta: no suelta orbes ni avanza la fase, cada tanto dispara al jugador.
     public void InitDecoy(IgnacioDemonBoss owner, int damage)
     {
         boss = owner;
@@ -141,7 +137,7 @@ public class PlayerClone : MonoBehaviour, IDamageable
         if (isDecoy) return;
         if (orbPrefab == null || orbs.Count >= maxOrbs) return;
 
-        IgnacioOrb orb = Instantiate(orbPrefab, transform.position, Quaternion.identity);
+        IgnacioOrb orb = IgnacioProjectilePool.Instance.Spawn(orbPrefab, transform.position, Quaternion.identity);
         orb.Drop(damage);
         orbs.Add(orb);
     }
@@ -155,7 +151,7 @@ public class PlayerClone : MonoBehaviour, IDamageable
 
         shootTimer = shootInterval;
         Vector2 dir = ((Vector2)player.position - (Vector2)transform.position).normalized;
-        IgnacioBolt bolt = Instantiate(boltPrefab, transform.position, Quaternion.identity);
+        IgnacioBolt bolt = IgnacioProjectilePool.Instance.Spawn(boltPrefab, transform.position, Quaternion.identity);
         bolt.Launch(dir, damage);
     }
 
@@ -189,15 +185,14 @@ public class PlayerClone : MonoBehaviour, IDamageable
         health -= damage;
         if (health <= 0) Detonate();
     }
+
     void OnTriggerEnter2D(Collider2D collision)
     {
-       
         if (collision.CompareTag("Player"))
         {
             IDamageable damageable = collision.GetComponent<IDamageable>();
             if (damageable != null) damageable.TakeDamage(damage);
             Destroy(gameObject);
         }
-      
     }
 }

@@ -37,7 +37,6 @@ public class KnightOrb : MonoBehaviour
 
     void Update()
     {
-        // Si el jefe muere con esferas todavia en el anillo, desaparecen
         if (!launched && owner == null) { Destroy(gameObject); return; }
 
         if (!launched) return;
@@ -47,7 +46,7 @@ public class KnightOrb : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!launched) return;   // en el anillo no hace daño
+        if (!launched) return;
         if (collision.CompareTag("Player"))
         {
             IDamageable damageable = collision.GetComponent<IDamageable>();
@@ -56,7 +55,7 @@ public class KnightOrb : MonoBehaviour
         }
         else if (!collision.isTrigger && collision.GetComponentInParent<Enemy>() == null)
         {
-            Destroy(gameObject);   // paredes y obstaculos
+            Destroy(gameObject);
         }
     }
 }

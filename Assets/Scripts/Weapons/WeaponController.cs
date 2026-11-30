@@ -30,7 +30,6 @@ public class WeaponController : MonoBehaviour, IWeapon
     [Tooltip("Punto desde donde salen las balas. Si queda vacio se busca un hijo llamado FirePoint y si no existe se usa la raiz del arma")]
     [SerializeField] private Transform firePoint;
 
-    // Devuelve el firepoint: el asignado, o el hijo "FirePoint", o la raiz del arma
     private Transform FirePoint
     {
         get
@@ -44,7 +43,7 @@ public class WeaponController : MonoBehaviour, IWeapon
         }
     }
 
-    private const float PassiveMultiplier = 0.5f; //las armas pasivas usan la mitad de todo
+    private const float PassiveMultiplier = 0.5f;
 
     public ShootingType GetShootingType()
     {
@@ -53,11 +52,11 @@ public class WeaponController : MonoBehaviour, IWeapon
             return weaponData.GetShootingType;
         }
 
-        return ShootingType.Single; // Valor por defecto en caso de que weaponData sea null papu
+        return ShootingType.Single;
     }
-    private IWeaponBehavior CreateBehavior(ShootingType type) //esto soluciona lo de la escopeta, antes estaba seteado por defecto el singleshot, LPM
+    private IWeaponBehavior CreateBehavior(ShootingType type)
     {
-        switch (type) //no hace falta el break por el return
+        switch (type)
         {
             case ShootingType.Shotgun: return new ShotgunBehavior();
             case ShootingType.Automatic: return new AutoShoot();
@@ -80,9 +79,6 @@ public class WeaponController : MonoBehaviour, IWeapon
         currentAmmo = weaponData.MagazineSize;
     }
 
-    // La tecla R ya no se escucha aca: ahora la maneja PlayerWeaponManager y llama a StartReload()
-    // del arma de la mano, para que las armas pasivas no recarguen (ni giren) cuando apretas R
-
     private void TryInitStats()
     {
 
@@ -91,7 +87,6 @@ public class WeaponController : MonoBehaviour, IWeapon
             stats = GetComponentInParent<PlayerStats>();
             if (stats == null)
             {
-                // Fallback por si el arma vive en otro contenedor de la escena
                 stats = FindFirstObjectByType<PlayerStats>();
             }
         }
@@ -105,11 +100,9 @@ public class WeaponController : MonoBehaviour, IWeapon
     {
         if (LevelManager.Instance != null && LevelManager.Instance.ControlsBlocked) return;
         if (isReloading) return;
-        if (Time.time < nextFireTime) return; //cadencia de tiro
-        TryInitStats(); //para saber las stats del player
+        if (Time.time < nextFireTime) return;
+        TryInitStats();
 
-        // Sin balas: arranca la recarga (con giro) y listo.
-        // Ya no hace falta preguntar isReloading aca porque arriba ya cortamos si estaba recargando
         if (currentAmmo <= 0)
         {
             StartReload();
@@ -123,7 +116,6 @@ public class WeaponController : MonoBehaviour, IWeapon
         behavior.Shoot(FirePoint, damage, playerCollider, bulletPool);
         if (feedback != null) feedback.OnShoot();
 
-        //EVENTO PARA ACTUALIZAR EL HUD DE LAS BALAS
         OnAmmoChanged?.Invoke(currentAmmo, weaponData.MagazineSize);
     }
 
@@ -136,44 +128,37 @@ public class WeaponController : MonoBehaviour, IWeapon
         TryInitStats();
         if (stats == null) return;
 
-        //cargador a la mitad: cuando disparo esa cantidad de balas, recarga
         int passiveMagazine = Mathf.Max(1, Mathf.RoundToInt(weaponData.MagazineSize * PassiveMultiplier));
         int shotsFired = weaponData.MagazineSize - currentAmmo;
 
         if (shotsFired >= passiveMagazine)
         {
-            StartCoroutine(Reload(false)); //las pasivas recargan SIN girar (PassiveWeaponFire controla su rotacion)
+            StartCoroutine(Reload(false));
             return;
         }
 
-        //cadencia a la mitad: tarda el doble entre disparo y disparo
         nextFireTime = Time.time + weaponData.FireRate / PassiveMultiplier;
         currentAmmo--;
 
-        //da�o a la mitad (minimo 1)
         int damage = Mathf.Max(1, Mathf.RoundToInt(DamageCalculator.CalculateDamage(stats, weaponData.BaseDamage) * PassiveMultiplier));
         behavior.ShootAtTarget(FirePoint, targetPosition, targetVelocity, damage, playerCollider, bulletPool);
     }
 
-    // Recarga del arma de la mano (la llaman shoot() sin balas y PlayerWeaponManager con la tecla R)
     public void StartReload()
     {
         if (isReloading || currentAmmo >= weaponData.MagazineSize) return;
         StartCoroutine(Reload(true));
     }
 
-    private IEnumerator Reload(bool spin) //Funcion para recargar las armas. Si spin es true, el arma gira mientras recarga
+    private IEnumerator Reload(bool spin)
     {
         isReloading = true;
 
         float duration = weaponData.ReloadTime;
         float elapsed = 0f;
 
-        // vueltas completas segun la duracion (minimo 1): asi siempre termina derecha justo cuando termina la recarga
         float turns = Mathf.Max(1f, Mathf.Round(duration * degreesPerSecond / 360f));
 
-        // Si el padre esta espejado (WeaponAim da vuelta la escala al apuntar a la izquierda),
-        // invertimos el giro para que en pantalla siempre gire para el mismo lado
         float direction = (transform.parent != null && transform.parent.lossyScale.y < 0f) ? -1f : 1f;
 
         while (elapsed < duration)
@@ -189,12 +174,11 @@ public class WeaponController : MonoBehaviour, IWeapon
             yield return null;
         }
 
-        if (spin) transform.localRotation = Quaternion.identity; // vuelve a su posicion normal
+        if (spin) transform.localRotation = Quaternion.identity;
 
         currentAmmo = weaponData.MagazineSize;
         isReloading = false;
 
-        // para que el HUD muestre el cargador lleno apenas termina de recargar
         OnAmmoChanged?.Invoke(currentAmmo, weaponData.MagazineSize);
     }
 

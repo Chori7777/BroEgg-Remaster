@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Llama que cae hacia abajo y dana al jugador
 public class IgnacioFlame : MonoBehaviour
 {
     [SerializeField] private float lifeTime = 6f;
@@ -30,7 +29,7 @@ public class IgnacioFlame : MonoBehaviour
     void Update()
     {
         timer -= Time.deltaTime;
-        if (timer <= 0f) Destroy(gameObject);
+        if (timer <= 0f) IgnacioProjectilePool.Instance.Recycle(this);
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -39,11 +38,11 @@ public class IgnacioFlame : MonoBehaviour
         {
             IDamageable damageable = collision.GetComponent<IDamageable>();
             if (damageable != null) damageable.TakeDamage(damage);
-            Destroy(gameObject);
+            IgnacioProjectilePool.Instance.Recycle(this);
         }
         else if (!collision.isTrigger && collision.GetComponentInParent<Enemy>() == null)
         {
-            Destroy(gameObject);
+            IgnacioProjectilePool.Instance.Recycle(this);
         }
     }
 }

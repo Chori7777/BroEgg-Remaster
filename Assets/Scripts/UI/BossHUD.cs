@@ -3,8 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Muestra la barra de vida del jefe y los carteles de introduccion y muerte,
-// con vibracion de camara y el nombre del jefe en ambos.
 public class BossHUD : MonoBehaviour
 {
     [Header("Barra de vida")]

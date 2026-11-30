@@ -5,7 +5,7 @@ public class Boss : Enemy
 {
     public static event Action<Boss> OnBossSpawned;
     public static event Action<Boss> OnBossKilled;
-    public event Action<int, int> OnHealthChanged; // actual, maxima
+    public event Action<int, int> OnHealthChanged;
     public string displayName = "Jefe";
 
     protected virtual bool IsRealBoss => true;

@@ -13,7 +13,6 @@ public class GameplayState : IState
         levelManager.TimeRemaining = levelManager.CurrentWave.Time;
         spawnTimer = levelManager.CurrentWave.WaveRate;
 
-        // Jefe: solo se pide UNA vez, al empezar la oleada
         levelManager.BossAlive = false;
         string bossId = levelManager.CurrentWave.bossId;
         if (!string.IsNullOrEmpty(bossId))
@@ -30,13 +29,10 @@ public class GameplayState : IState
 
     public void UpdateState()
     {
-        // Nunca baja de 0: durante la pelea de jefe el reloj se queda clavado en 0
         levelManager.TimeRemaining = Mathf.Max(0f, levelManager.TimeRemaining - Time.deltaTime);
 
-        // El jefe acaba de morir: esperamos a que termine el cartel antes de cerrar la oleada
         if (levelManager.BossDeathDelayActive) return;
 
-        // La oleada no cierra mientras el jefe siga vivo
         if (levelManager.TimeRemaining <= 0 && !levelManager.BossAlive)
         {
             if (levelManager.HasMoreWaves())

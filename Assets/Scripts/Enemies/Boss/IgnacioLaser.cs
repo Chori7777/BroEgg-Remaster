@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Laser del jefe: primero avisa (fino y transparente) y despues dana en linea recta.
 public class IgnacioLaser : MonoBehaviour
 {
     [SerializeField] private float length = 30f;
@@ -22,13 +21,19 @@ public class IgnacioLaser : MonoBehaviour
         Place(transform.position, transform.right, false);
     }
 
-    public void Telegraph(Vector3 origin, Vector2 direction) => Place(origin, direction, false);
+    public void Telegraph(Vector3 origin, Vector2 direction)
+    {
+        firing = false;
+        fadeTimer = 0f;
+        Place(origin, direction, false);
+    }
 
     public void Fire(Vector3 origin, Vector2 direction, int damage, float activeTime)
     {
         this.damage = damage;
         firing = true;
         activeTimer = activeTime;
+        fadeTimer = 0f;
         Place(origin, direction, true);
     }
 
@@ -69,7 +74,7 @@ public class IgnacioLaser : MonoBehaviour
             sr.color = c;
         }
 
-        if (fadeTimer >= fadeTime) Destroy(gameObject);
+        if (fadeTimer >= fadeTime) IgnacioProjectilePool.Instance.Recycle(this);
     }
 
     void OnTriggerEnter2D(Collider2D collision)

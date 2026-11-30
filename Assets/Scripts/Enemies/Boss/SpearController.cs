@@ -5,8 +5,8 @@ public class SpearController : MonoBehaviour
     [SerializeField] private Transform owner;
     [SerializeField] private float restDistance = 0.8f;
     [SerializeField] private float reach = 1.5f;
-    [SerializeField] private float angleOffset = 0f;     // el que ya habias ajustado
-    [SerializeField] private float aimTurnSpeed = 900f;  // grados por segundo al seguir al jugador
+    [SerializeField] private float angleOffset = 0f;
+    [SerializeField] private float aimTurnSpeed = 900f;
 
     private float aimAngle;
     private float targetAngle;
@@ -15,7 +15,6 @@ public class SpearController : MonoBehaviour
     private bool hitThisStrike;
     private int damage;
 
-    // snap = true gira de golpe (se usa al fijar la estocada)
     public void Aim(Vector2 direction, bool snap = false)
     {
         if (direction.sqrMagnitude < 0.0001f) return;

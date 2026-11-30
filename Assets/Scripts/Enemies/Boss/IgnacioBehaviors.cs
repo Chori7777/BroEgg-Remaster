@@ -24,7 +24,10 @@ public class IgnacioDarkHide : IEnemyBehavior
         if (stealth) boss.Vanish();
     }
 
-    public void Exit() { }
+    public void Exit()
+    {
+        if (stealth) boss.Appear();
+    }
 
     public void UpdateState()
     {
@@ -152,7 +155,14 @@ public class IgnacioCrossLaser : IEnemyBehavior
         boss.StartCrossCooldown();
     }
 
-    public void Exit() { }
+    public void Exit()
+    {
+        if (!laserFired && laser != null)
+        {
+            IgnacioProjectilePool.Instance.Recycle(laser);
+            laser = null;
+        }
+    }
 
     public void UpdateState()
     {

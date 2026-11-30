@@ -49,3 +49,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 972d9e82e5e44254780fa4dc634d8ec3, type: 3}
     volume: 0.15
     loop: 0
+  - id: 9
+    clip: {fileID: 8300000, guid: 1bbfb1644229e3443af425f677274564, type: 3}
+    volume: 0.15
+    loop: 1

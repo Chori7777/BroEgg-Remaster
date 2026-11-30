@@ -10,6 +10,7 @@ public enum SoundID //Esto simplemente es una lista de nombres que vos aca vas a
     Shoot,
     PassiveShoot,
     Reload,
+    MenuMusic,
 
 
 }

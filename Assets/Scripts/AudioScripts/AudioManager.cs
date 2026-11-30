@@ -35,7 +35,12 @@ public class AudioManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
@@ -43,13 +48,16 @@ public class AudioManager : MonoBehaviour
         activeMusicSource = musicSourceA;
         sourceLevels[musicSourceA] = musicSourceA.volume;
         sourceLevels[musicSourceB] = musicSourceB.volume;
-        SetMusicVolume(SettingsManager.MusicVolume);
-        SetSFXVolume(SettingsManager.SFXVolume);
+
+        float savedMusic = PlayerPrefs.GetFloat("MusicVolume", 0.8f);
+        float savedSFX = PlayerPrefs.GetFloat("SFXVolume", 0.8f);
+
+        SetMusicVolume(savedMusic);
+        SetSFXVolume(savedSFX);
     }
 
-    // Volumen maestro 
 
-    /// <summary>Llamado por SettingsManager cuando el slider de música cambia</summary>
+
     public void SetMusicVolume(float vol)
     {
         musicVolumeMaster = Mathf.Clamp01(vol);
@@ -57,7 +65,6 @@ public class AudioManager : MonoBehaviour
         musicSourceB.volume = sourceLevels[musicSourceB] * musicVolumeMaster;
     }
 
-    /// <summary>Llamado por SettingsManager cuando el slider de SFX cambia</summary>
     public void SetSFXVolume(float vol)
     {
         sfxVolumeMaster = Mathf.Clamp01(vol);
@@ -68,7 +75,7 @@ public class AudioManager : MonoBehaviour
     public float GetMusicVolume() => musicVolumeMaster;
     public float GetSFXVolume() => sfxVolumeMaster;
 
-    // ─── SFX ─────────────────────────────────────────────────────────
+    //  SFX 
 
     public void PlaySFX(SoundID id)
     {
@@ -93,7 +100,7 @@ public class AudioManager : MonoBehaviour
         return s;
     }
 
-    // ─── Música ──────────────────────────────────────────────────────
+    // Música 
 
     public void PlayMusic(SoundID id, float fadeDuration = 0.8f)
     {
@@ -131,7 +138,7 @@ public class AudioManager : MonoBehaviour
         var entry = database.Get(id);
         if (entry == null || entry.clip == null) return;
 
-        // Ya está sonando esta música -> no hacer nada
+       
         if (activeMusicSource.clip == entry.clip && activeMusicSource.isPlaying) return;
 
         float resumeTime = (hasPausedMusic && pausedMusicClip == entry.clip) ? pausedMusicTime : 0f;
@@ -207,7 +214,7 @@ public class AudioManager : MonoBehaviour
         source.volume = level * musicVolumeMaster;
     }
 
-    // ─── Setup ───────────────────────────────────────────────────────
+    // Setup 
 
     private void BuildSFXPool()
     {

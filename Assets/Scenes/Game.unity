@@ -1032,7 +1032,7 @@ MonoBehaviour:
   - EnemiesPerWave: 14
     Time: 35
     WaveRate: 4
-    music: 5
+    music: 2
     bossId: 
     enemyProbabilities:
     - EnemyId: Ghost
@@ -1046,7 +1046,7 @@ MonoBehaviour:
   - EnemiesPerWave: 15
     Time: 35
     WaveRate: 4
-    music: 4
+    music: 2
     bossId: 
     enemyProbabilities:
     - EnemyId: Ghost
@@ -1060,7 +1060,7 @@ MonoBehaviour:
   - EnemiesPerWave: 15
     Time: 39
     WaveRate: 4
-    music: 3
+    music: 4
     bossId: 
     enemyProbabilities:
     - EnemyId: Ghost
@@ -1074,11 +1074,11 @@ MonoBehaviour:
   - EnemiesPerWave: 0
     Time: 0
     WaveRate: 0
-    music: 3
+    music: 2
     bossId: Eggnacio
     enemyProbabilities: []
-  changeMusic: 0
-  music: 0
+  changeMusic: 1
+  music: 3
   victoryPanel: {fileID: 2121423957}
   shopPanel: {fileID: 308553226}
   botones:
@@ -45575,15 +45575,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.0964281, g: 0.057493754, b: 0.6415094, a: 1}
+  m_Color: {r: 0.3207547, g: 0.1773326, b: 0.15583839, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -8396583098185557497, guid: 994e4727474b1d44e886b8d8a0a39645, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

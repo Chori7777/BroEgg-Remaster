@@ -175,7 +175,7 @@ public class WeaponController : MonoBehaviour, IWeapon
         // Si el padre esta espejado (WeaponAim da vuelta la escala al apuntar a la izquierda),
         // invertimos el giro para que en pantalla siempre gire para el mismo lado
         float direction = (transform.parent != null && transform.parent.lossyScale.y < 0f) ? -1f : 1f;
-
+        AudioManager.Instance.PlaySFX(weaponData.reloadSound);
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
@@ -184,6 +184,7 @@ public class WeaponController : MonoBehaviour, IWeapon
             {
                 float progress = Mathf.Clamp01(elapsed / duration);
                 transform.localRotation = Quaternion.Euler(0f, 0f, 360f * turns * progress * direction);
+                
             }
 
             yield return null;

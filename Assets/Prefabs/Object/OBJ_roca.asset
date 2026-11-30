@@ -10,21 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c7f0311132eba124c97c28bdbf0a271d, type: 3}
-  m_Name: OBJ_Pelo de Dante
+  m_Name: OBJ_roca
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
-  id: PaBellion
-  displayName: PaBellion
+  id: 15
+  displayName: Roca
   description: 
-  icon: {fileID: 5408683728928281880, guid: 858c3952169c9a847a398a5518ced4e5, type: 3}
-  price: 65
-  objectType: 0
-  baseHealth: -20
+  icon: {fileID: 9093987241336079008, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
+  price: 130
+  objectType: 3
+  baseHealth: -35
   baseArmor: 0
-  baseHealthRegeneration: 0
-  baseDamage: 0
+  baseHealthRegeneration: -3
+  baseDamage: 3
   baseCritDamage: 0
   baseCriticalChance: 4
-  baseSpeed: 1
+  baseSpeed: 0
   baseDodgeChance: 0
   baseHarvesting: 0
   baseCurse: 0

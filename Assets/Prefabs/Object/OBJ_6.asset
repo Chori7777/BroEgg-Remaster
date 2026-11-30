@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f0311132eba124c97c28bdbf0a271d, type: 3}
   m_Name: OBJ_6
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
-  id: "6"
-  displayName: "6"
-  description: 
-  icon: {fileID: 0}
+  id: 6
+  displayName: 6
+  description: Corona de espinas
+  icon: {fileID: -3426830966063352333, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 45
-  objectType: 3
+  objectType: 2
   baseHealth: 0
   baseArmor: 0
   baseHealthRegeneration: 0

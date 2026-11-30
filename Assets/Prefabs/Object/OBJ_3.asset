@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f0311132eba124c97c28bdbf0a271d, type: 3}
   m_Name: OBJ_3
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
-  id: "3"
-  displayName: "3"
+  id: 3
+  displayName: Orbe magico
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -4765388938983209997, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 40
   objectType: 3
   baseHealth: 0
   baseArmor: 0
-  baseHealthRegeneration: 2
-  baseDamage: 0
+  baseHealthRegeneration: 5
+  baseDamage: 2
   baseCritDamage: 0
   baseCriticalChance: 0
   baseSpeed: 0

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: Cinturon de Alturista
   displayName: Cinturon de Alturista
   description: 
-  icon: {fileID: -3092852093837215433, guid: ff101bf996fce2f49adcd4474e85f587, type: 3}
+  icon: {fileID: 3841618061579372594, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 100
   objectType: 2
   baseHealth: 35

@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f0311132eba124c97c28bdbf0a271d, type: 3}
   m_Name: OBJ_5
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
-  id: "5"
-  displayName: "5"
-  description: 
-  icon: {fileID: 0}
+  id: 5
+  displayName: 5
+  description: Botas de esquive
+  icon: {fileID: 8072443497163965611, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 45
   objectType: 3
   baseHealth: 0
@@ -24,7 +24,7 @@ MonoBehaviour:
   baseDamage: 0
   baseCritDamage: 0
   baseCriticalChance: 0
-  baseSpeed: 0
+  baseSpeed: 3
   baseDodgeChance: 3
   baseHarvesting: 0
   baseCurse: 0

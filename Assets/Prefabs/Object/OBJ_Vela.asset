@@ -15,7 +15,7 @@ MonoBehaviour:
   id: Vela
   displayName: Vela
   description: 
-  icon: {fileID: -4936644330148155580, guid: 7011bd63b30e94342b01bd24f1da1f40, type: 3}
+  icon: {fileID: -2145723084709437414, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 150
   objectType: 3
   baseHealth: -25

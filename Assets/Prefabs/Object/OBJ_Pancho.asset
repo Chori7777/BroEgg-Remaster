@@ -15,7 +15,7 @@ MonoBehaviour:
   id: Pancho
   displayName: Pancho
   description: 
-  icon: {fileID: -2043600030600106530, guid: 7b38289d101773543b9c7485d8e87647, type: 3}
+  icon: {fileID: 5884035781067056711, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 70
   objectType: 0
   baseHealth: -15

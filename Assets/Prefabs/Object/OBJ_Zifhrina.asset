@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f0311132eba124c97c28bdbf0a271d, type: 3}
   m_Name: OBJ_Zifhrina
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
-  id: 
+  id: 15
   displayName: Zifhrina
   description: 
-  icon: {fileID: -7349606042115111091, guid: 7fcceda30353c4b48b73aa4e7a3ceb26, type: 3}
+  icon: {fileID: -2442077217663094080, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 65
   objectType: 1
   baseHealth: 20

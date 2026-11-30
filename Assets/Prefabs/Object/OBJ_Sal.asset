@@ -15,7 +15,7 @@ MonoBehaviour:
   id: Sal
   displayName: Sal
   description: 
-  icon: {fileID: -722884648397021377, guid: 47d15ca978955274b99db90139c371a6, type: 3}
+  icon: {fileID: -5376853821047058332, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 35
   objectType: 0
   baseHealth: 15

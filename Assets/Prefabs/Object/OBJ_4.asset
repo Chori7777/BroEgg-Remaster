@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f0311132eba124c97c28bdbf0a271d, type: 3}
   m_Name: OBJ_4
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
-  id: "4"
-  displayName: "4"
-  description: 
-  icon: {fileID: 0}
+  id: 4
+  displayName: 4
+  description: Escudo Magico
+  icon: {fileID: 5787991017638693627, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 50
   objectType: 3
   baseHealth: 0
-  baseArmor: 0
+  baseArmor: 5
   baseHealthRegeneration: 0
-  baseDamage: 1
+  baseDamage: 5
   baseCritDamage: 0
   baseCriticalChance: 0
   baseSpeed: 0

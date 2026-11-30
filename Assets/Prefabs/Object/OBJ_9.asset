@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f0311132eba124c97c28bdbf0a271d, type: 3}
   m_Name: OBJ_9
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
-  id: "9"
-  displayName: "9"
-  description: 
-  icon: {fileID: 0}
+  id: 9
+  displayName: 9
+  description: Regeneracion radiante
+  icon: {fileID: -390487869164143143, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 55
   objectType: 3
-  baseHealth: -20
+  baseHealth: 50
   baseArmor: 0
-  baseHealthRegeneration: 0
+  baseHealthRegeneration: 10
   baseDamage: 0
   baseCritDamage: 0
   baseCriticalChance: 0

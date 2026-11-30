@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7f0311132eba124c97c28bdbf0a271d, type: 3}
   m_Name: OBJ_1
   m_EditorClassIdentifier: Assembly-CSharp::ObjectShopData
-  id: "1"
-  displayName: "1"
+  id: 1
+  displayName: Gota sangrienta
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: -5684166022247283470, guid: 326b569b14bf3814f97afc1fc09103e2, type: 3}
   price: 30
   objectType: 3
   baseHealth: 20

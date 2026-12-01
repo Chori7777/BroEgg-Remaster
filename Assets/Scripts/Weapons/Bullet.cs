@@ -15,9 +15,20 @@ public class Bullet : MonoBehaviour
     [Tooltip("Cuanto dura el empuje, en segundos")]
     [SerializeField] private float knockbackDuration = 0.15f;
 
+
+    [Header("Sprites por tipo de bala")]
+    [SerializeField] private Sprite normalSprite;
+    [SerializeField] private Sprite heavySprite;
+    [SerializeField] private Sprite knockbackSprite;
+    [SerializeField] private Sprite piercingSprite;
+
+
+
     Rigidbody2D rb;
     public BulletPool pool; //publica para acceder desde las weapons
     Collider2D bulletCollider;
+    SpriteRenderer spriteRenderer;
+
     private int damage;
     private Vector2 direction;
     private int hitsLeft;
@@ -33,6 +44,7 @@ public class Bullet : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         bulletCollider = GetComponent<Collider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void Update()
@@ -66,6 +78,27 @@ public class Bullet : MonoBehaviour
         {
             Physics2D.IgnoreCollision(bulletCollider, ownerCollider);
         }
+
+        switch (type)
+        {
+            case BulletType.Normal:
+                spriteRenderer.sprite = normalSprite;
+                spriteRenderer.color = Color.white;
+                break;
+            case BulletType.Heavy:
+                spriteRenderer.sprite = heavySprite;
+                spriteRenderer.color = Color.white; 
+                break;
+            case BulletType.Knockback:
+                spriteRenderer.sprite = knockbackSprite;
+                spriteRenderer.color = Color.white;
+                break;
+            case BulletType.Piercing:
+                spriteRenderer.sprite = piercingSprite;
+                spriteRenderer.color = Color.white;
+                break;
+        }
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

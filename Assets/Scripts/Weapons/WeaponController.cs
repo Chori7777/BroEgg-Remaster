@@ -17,6 +17,10 @@ public class WeaponController : MonoBehaviour, IWeapon
     private PlayerStats stats;
     private Collider2D playerCollider;
 
+    [Header("Giro de recarga")]
+    [Tooltip("Velocidad del giro en grados por segundo para que todas las armas giren lo mismo")]
+    [SerializeField] private float degreesPerSecond = 720f;
+
     private float nextFireTime = 0f;
     private int currentAmmo;
     private bool isReloading = false;
@@ -60,7 +64,7 @@ public class WeaponController : MonoBehaviour, IWeapon
     {
         if (Input.GetKeyDown(KeyCode.R))
         {
-            StartCoroutine(Reload());
+            StartCoroutine(Reload(true));
         }
         
     }
@@ -84,14 +88,13 @@ public class WeaponController : MonoBehaviour, IWeapon
 
         if (currentAmmo <= 0 || isReloading)
         {
-            StartCoroutine(Reload());
+            StartCoroutine(Reload(true));
             isReloading = false;
             return;
         }
 
         nextFireTime = Time.time + weaponData.FireRate;
         currentAmmo--;
-        //AudioManager.Instance.PlaySFX(SoundID.Shoot);
         int damage = DamageCalculator.CalculateDamage(stats, weaponData.BaseDamage);
         behavior.Shoot(transform, damage, playerCollider, bulletPool, weaponData.BulletType);
         if (feedback != null) feedback.OnShoot();
@@ -115,7 +118,7 @@ public class WeaponController : MonoBehaviour, IWeapon
 
         if (shotsFired >= passiveMagazine)
         {
-            StartCoroutine(Reload());
+            StartCoroutine(Reload(false));
             return;
         }
 
@@ -128,10 +131,31 @@ public class WeaponController : MonoBehaviour, IWeapon
         behavior.ShootAtTarget(transform, targetPosition, targetVelocity, damage, playerCollider, bulletPool, weaponData.BulletType);
     }
 
-    private IEnumerator Reload() //Funcion para recargar las armas
+    private IEnumerator Reload(bool spin) //Funcion para recargar las armas
     {
         isReloading = true;
-        yield return new WaitForSeconds(weaponData.ReloadTime);
+
+        float duration = weaponData.ReloadTime;
+        float elapsed = 0f;
+
+        float turns = Mathf.Max(1f, Mathf.Round(duration * degreesPerSecond / 360f));
+
+        float direction = (transform.parent != null && transform.parent.lossyScale.y < 0f) ? -1f : 1f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+
+            if (spin)
+            {
+                float progress = Mathf.Clamp01(elapsed / duration);
+                transform.localRotation = Quaternion.Euler(0f, 0f, 360f * turns * progress * direction);
+
+            }
+
+            yield return null;
+        }
+
+        if (spin) transform.localRotation = Quaternion.identity;
         currentAmmo = weaponData.MagazineSize;
         OnAmmoChanged?.Invoke(currentAmmo, weaponData.MagazineSize);
         isReloading = false;

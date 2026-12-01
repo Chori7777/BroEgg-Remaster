@@ -86,7 +86,7 @@ SpriteRenderer:
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: -21631781721587513, guid: a9ac2b5a8b44f0d45931a55391a4e067, type: 3}
-  m_Color: {r: 0.9736807, g: 1, b: 0.3254717, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -121,7 +121,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!58 &3285183276136962451
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -207,5 +207,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   defaultBulletSpeed: 20
-  pool: {fileID: 0}
   timer: 3
+  bulletType: 0
+  maxHits: 1
+  knockbackForce: 0
+  knockbackDuration: 0.15
+  normalSprite: {fileID: 406669477784765343, guid: 256e6ea29dc4e9a4c8ab6b45d97339c6, type: 3}
+  heavySprite: {fileID: 406669477784765343, guid: 256e6ea29dc4e9a4c8ab6b45d97339c6, type: 3}
+  knockbackSprite: {fileID: 406669477784765343, guid: 256e6ea29dc4e9a4c8ab6b45d97339c6, type: 3}
+  piercingSprite: {fileID: 406669477784765343, guid: 256e6ea29dc4e9a4c8ab6b45d97339c6, type: 3}
+  pool: {fileID: 0}

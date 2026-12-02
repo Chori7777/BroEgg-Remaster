@@ -156,6 +156,21 @@ public class InventaryWeapons : MonoBehaviour
         }
     }
 
+    public void UpdateWeaponsVisualState()
+    {
+        for (int i = 0; i < weapons.Count; i++)
+        {
+            if (weapons[i] == null) continue;
+
+            WeaponController controller = weapons[i].GetWeaponController();
+            if (controller != null)
+            {
+                bool isPassive = (i != SelectedIndex);
+                controller.SetPassiveVisual(isPassive);
+            }
+        }
+    }
+
     public string[] GetWeaponIds()
     {
         string[] ids = new string[weapons.Count];
@@ -190,7 +205,7 @@ public class InventaryWeapons : MonoBehaviour
             if (i == ItemActual)
             {
                 invImages[i].color = Color.red;
-                
+                UpdateWeaponsVisualState();
             }
             else
             {

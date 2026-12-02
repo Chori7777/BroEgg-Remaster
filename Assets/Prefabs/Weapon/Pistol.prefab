@@ -156,6 +156,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponController
   weaponData: {fileID: 11400000, guid: ec5e317caaab5ed4fbe2cff531472018, type: 2}
+  degreesPerSecond: 720
+  passiveAlpha: 0.4
 --- !u!114 &7820168243882034009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,5 +252,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c34ca7eb66f20414d890dcfd278f9035, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponFeedbackFacade
-  shootSound: 2
   shakeStrength: 0.1

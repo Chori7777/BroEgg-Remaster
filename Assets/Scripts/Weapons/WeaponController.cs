@@ -27,6 +27,11 @@ public class WeaponController : MonoBehaviour, IWeapon
 
     private const float PassiveMultiplier = 0.5f; //las armas pasivas usan la mitad de todo
 
+    [Header("Visual Pasivo")]
+    [Range(0.1f, 1f)]
+    [SerializeField] private float passiveAlpha = 0.45f;
+    private SpriteRenderer[] spriteRenderers;
+
     public ShootingType GetShootingType()
     {
         if (weaponData != null)
@@ -50,7 +55,7 @@ public class WeaponController : MonoBehaviour, IWeapon
     {
         behavior = CreateBehavior(GetShootingType());
         feedback = GetComponent<WeaponFeedbackFacade>();
-
+        spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
     }
 
     void Start()
@@ -59,14 +64,6 @@ public class WeaponController : MonoBehaviour, IWeapon
         TryInitStats();
 
         currentAmmo = weaponData.MagazineSize;
-    }
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            StartCoroutine(Reload(true));
-        }
-        
     }
     private void TryInitStats()
     {
@@ -131,7 +128,7 @@ public class WeaponController : MonoBehaviour, IWeapon
         behavior.ShootAtTarget(transform, targetPosition, targetVelocity, damage, playerCollider, bulletPool, weaponData.BulletType);
     }
 
-    private IEnumerator Reload(bool spin) //Funcion para recargar las armas
+    public IEnumerator Reload(bool spin) //Funcion para recargar las armas
     {
         isReloading = true;
 
@@ -159,6 +156,23 @@ public class WeaponController : MonoBehaviour, IWeapon
         currentAmmo = weaponData.MagazineSize;
         OnAmmoChanged?.Invoke(currentAmmo, weaponData.MagazineSize);
         isReloading = false;
+    }
+    public void SetPassiveVisual(bool isPassive)
+    {
+        if (spriteRenderers == null || spriteRenderers.Length == 0)
+        {
+            spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
+        }
+
+        float targetAlpha = isPassive ? passiveAlpha : 1f;
+
+        foreach (SpriteRenderer sr in spriteRenderers)
+        {
+            if (sr == null) continue;
+            Color c = sr.color;
+            c.a = targetAlpha;
+            sr.color = c;
+        }
     }
 
     public Transform getTransform()

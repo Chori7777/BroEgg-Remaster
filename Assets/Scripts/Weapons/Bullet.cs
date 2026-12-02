@@ -27,6 +27,7 @@ public class Bullet : MonoBehaviour
     Rigidbody2D rb;
     public BulletPool pool; //publica para acceder desde las weapons
     Collider2D bulletCollider;
+    Quaternion wishedRotation;
     SpriteRenderer spriteRenderer;
 
     private int damage;
@@ -45,6 +46,7 @@ public class Bullet : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         bulletCollider = GetComponent<Collider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        wishedRotation = transform.localRotation;
     }
 
     void Update()
@@ -54,6 +56,8 @@ public class Bullet : MonoBehaviour
         {
             Recycle();
         }
+
+        //transform.localRotation = wishedRotation;
     }
 
     public void Setup(Vector2 direction, int damage, Collider2D ownerCollider, BulletType type)
@@ -62,6 +66,15 @@ public class Bullet : MonoBehaviour
         this.damage = damage;
         this.direction = direction;
         bulletType = type;
+
+        // 1. Alinear la rotación del sprite con la dirección del disparo
+        float angle = Mathf.Atan2(this.direction.y, this.direction.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+        // 2. Limpiar estado físico del Object Pool
+        rb.angularVelocity = 0f;
+        rb.linearVelocity = this.direction * defaultBulletSpeed;
+
 
         //las balas se reutilizan (pool): hay que dejar el estado limpio en cada disparo
         hitsLeft = bulletType == BulletType.Piercing

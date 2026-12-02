@@ -13,9 +13,6 @@ public class PlayerWeaponManager : MonoBehaviour
     void Start()
     {
         GiveWeapon("Pistol");
-        GiveWeapon("Shotgun");
-        GiveWeapon("Minigun");
-        GiveWeapon("SemiAuRifle");
     }   
 
     public WeaponController GiveWeapon(string weaponId) //ehora este metodo devuelve un arma, cosa que siempre tuvo que haber sido asi
@@ -40,7 +37,11 @@ public class PlayerWeaponManager : MonoBehaviour
         IWeapon currentWeapon = inventoryManager.CurrentWeapon();
         if (currentWeapon == null) Debug.Log("No tengo arma");
 
-        
+        if (Input.GetKeyDown(KeyCode.R) && currentWeapon != null)
+        {
+            currentWeapon.GetWeaponController().StartCoroutine(currentWeapon.GetWeaponController().Reload(true));
+        }
+
         bool isTriggering = false;
 
         if (currentWeapon != null)

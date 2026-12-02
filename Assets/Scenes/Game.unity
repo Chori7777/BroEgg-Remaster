@@ -2897,7 +2897,7 @@ MonoBehaviour:
   m_LightType: 4
   m_BlendStyleIndex: 2
   m_FalloffIntensity: 0.5
-  m_Color: {r: 0.6528301, g: 0.39292982, b: 0.39292982, a: 0.13333334}
+  m_Color: {r: 0.02641511, g: 0.016895702, b: 0.016895702, a: 0.13333334}
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
@@ -38987,15 +38987,15 @@ PrefabInstance:
       objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
     - target: {fileID: 662278819055813283, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
       propertyPath: m_Color.b
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 662278819055813283, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
       propertyPath: m_Color.g
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 662278819055813283, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
       propertyPath: m_Color.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 785334026855781874, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
       propertyPath: m_Type
@@ -39005,6 +39005,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+    - target: {fileID: 785334026855781874, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 785334026855781874, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 785334026855781874, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 787406893866088778, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -39101,6 +39113,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+    - target: {fileID: 2054605452088186415, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2054605452088186415, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2054605452088186415, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2292098526203779680, guid: e8acc73cc203c5549bf3bc26f2eaff71, type: 3}
       propertyPath: m_fontAsset
       value: 

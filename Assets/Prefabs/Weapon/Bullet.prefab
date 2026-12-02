@@ -213,7 +213,7 @@ MonoBehaviour:
   knockbackForce: 0
   knockbackDuration: 0.15
   normalSprite: {fileID: 406669477784765343, guid: 256e6ea29dc4e9a4c8ab6b45d97339c6, type: 3}
-  heavySprite: {fileID: 406669477784765343, guid: 256e6ea29dc4e9a4c8ab6b45d97339c6, type: 3}
-  knockbackSprite: {fileID: 406669477784765343, guid: 256e6ea29dc4e9a4c8ab6b45d97339c6, type: 3}
-  piercingSprite: {fileID: 406669477784765343, guid: 256e6ea29dc4e9a4c8ab6b45d97339c6, type: 3}
+  heavySprite: {fileID: -6130174662636580661, guid: d6ad1d8ed4788884086e509d16bf7ad9, type: 3}
+  knockbackSprite: {fileID: 3154442989572563356, guid: 478ae7678223a6b47b067821592838cf, type: 3}
+  piercingSprite: {fileID: -7627819191866995224, guid: 8f08f471b584c1f499cb79d377b03b77, type: 3}
   pool: {fileID: 0}
